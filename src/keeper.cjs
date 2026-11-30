@@ -20,7 +20,8 @@ const { pythLatest, hourlyCloses } = require("./lib/feeds.cjs");
 const { realizedVol } = require("./lib/pricing.cjs");
 const { planLadder, nextExpiry, DEFAULT_PROBS } = require("./lib/ladder.cjs");
 const { parseStrikeName, decide } = require("./lib/resolver.cjs");
-const { planTick } = require("./lib/roller.cjs");
+const { planTick, RENT_PER_MARKET, SOL_RESERVE } = require("./lib/roller.cjs");
+const { planTopup, topupTarget } = require("./lib/topup.cjs");
 const { buildResolutionLog } = require("./lib/reslog.cjs");
 
 const DATA = path.join(__dirname, "../data");
@@ -30,6 +31,10 @@ const CLAIMS = path.join(DATA, "claims.jsonl");
 const TRADES = path.join(DATA, "trades.jsonl"); // written by src/trader.cjs (edge re-centering trader)
 const RESLOG = path.join(DATA, "resolution-log.json");
 const STATE = path.join(DATA, "keeper-state.json"); // local only (gitignored): last faucet attempt
+// Optional (outside the repo, never committed): our own devnet donor wallets for builder SOL top-ups, see src/lib/topup.cjs.
+// { "rungsPerAsset": 1, "donors": [{ "label": "trader", "keyFile": "/abs/trader.json", "floor": 0.06 }, ...] }
+const DONORS = process.env.DONORS_FILE || path.join(path.dirname(pm.KEY_FILE), "donors.json");
+const TOPUPS = path.join(DATA, "topups.jsonl");
 const FAUCET_EVERY = 3600; // pm-AMM faucet: 1 claim / hour / wallet
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -169,6 +174,16 @@ async function tick(client, conn, me, cfg) {
       plan = planTick({ now: now(), markets, balances, cfg });
     } else report.faucet = { skipped: `next faucet in ${FAUCET_EVERY - (now() - st.lastFaucet)}s` };
   }
+  // Faucet SOL drip dry (authority under its reserve) and still short: top up from our own devnet wallets.
+  const lowAssets = plan.skipped.filter((s) => s.reason === "low-balance").length;
+  if (lowAssets && !dry && fs.existsSync(DONORS)) {
+    report.topup = await donorTopup(conn, me, balances.sol, lowAssets).catch((e) => ({ error: String(e.message || e).split("\n")[0] }));
+    if (report.topup && report.topup.sent && report.topup.sent.length) {
+      await sleep(2000);
+      balances = await pm.balances(conn, me);
+      plan = planTick({ now: now(), markets, balances, cfg });
+    }
+  }
   report.plan = plan;
   report.balances = balances;
   for (const c of plan.create) {
@@ -178,8 +193,37 @@ async function tick(client, conn, me, cfg) {
   if (!dry) report.log = writeResolutionLog().stats;
   report.summary = { resolved: report.resolved.length, claims: report.claims.filter((c) => c.signature).length,
     created: report.created.reduce((s, c) => s + (c.rungs ? c.rungs.length : 0), 0), skipped: plan.skipped.map((s) => `${s.asset}:${s.reason}`),
-    sol: +balances.sol.toFixed(4), usdc: balances.usdc };
+    sol: +balances.sol.toFixed(4), usdc: balances.usdc,
+    ...(report.topup ? { topup: (report.topup.sent || []).map((t) => `${t.label}:${t.sol}${t.signature ? "" : ":failed"}`).join(",") || report.topup.skipped || report.topup.error } : {}) };
   return report;
+}
+
+// Move devnet SOL from our donor wallets to the builder (DEVNET ONLY: pm.assertDevnet guards the RPC).
+async function donorTopup(conn, me, have, assetsNeeding) {
+  pm.assertDevnet(conn.rpcEndpoint);
+  const { SystemProgram, Transaction, sendAndConfirmTransaction } = require("@solana/web3.js");
+  const cfg = JSON.parse(fs.readFileSync(DONORS, "utf8"));
+  const need = topupTarget({ assetsNeeding, rungsPerAsset: cfg.rungsPerAsset || 1, rent: RENT_PER_MARKET, reserve: SOL_RESERVE });
+  const donors = [];
+  for (const d of cfg.donors || []) {
+    if (!fs.existsSync(d.keyFile)) continue;
+    const kp = pm.loadKeypair(d.keyFile);
+    if (kp.publicKey.equals(me)) continue;
+    donors.push({ label: d.label, floor: d.floor, kp, sol: (await conn.getBalance(kp.publicKey)) / 1e9 });
+  }
+  const transfers = planTopup({ need, have, donors });
+  const sent = [];
+  for (const t of transfers) {
+    const d = donors.find((x) => x.label === t.label);
+    try {
+      const tx = new Transaction().add(SystemProgram.transfer({ fromPubkey: d.kp.publicKey, toPubkey: me, lamports: t.lamports }));
+      const signature = await sendAndConfirmTransaction(conn, tx, [d.kp], { commitment: "confirmed" });
+      const row = { at: Math.floor(Date.now() / 1000), from: d.kp.publicKey.toBase58(), label: d.label, to: me.toBase58(), sol: t.sol, signature };
+      append(TOPUPS, row); sent.push(row);
+    } catch (e) { sent.push({ label: d.label, sol: t.sol, error: String(e.message || e).split("\n")[0] }); }
+  }
+  const donorSpare = +donors.reduce((s, d) => s + Math.max(0, d.sol - (d.floor ?? 0.05)), 0).toFixed(4);
+  return { need, have, sent, donorSpare, ...(transfers.length ? {} : { skipped: donorSpare > 0 ? "not-needed" : "donors-empty" }) };
 }
 
 async function main() {
