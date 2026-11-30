@@ -25,7 +25,15 @@ test("openMarkets: unresolved only, latest real trade price, seed fallback, sort
 });
 
 test("buildResolutionLog exposes open[] consistent with stats.openMarkets", () => {
-  const log = buildResolutionLog({ created, resolved: [{ market: "C", name: "BTC>70000@50", asset: "BTC", strike: 70000, endTs: 50, side: "no", oraclePrice: 69000, oracleTs: 52, oracleSource: "pyth-onchain x", signature: "r" }], trades, app: "https://x" });
+  const log = buildResolutionLog({ created, resolved: [{ market: "C", name: "BTC>70000@50", asset: "BTC", strike: 70000, endTs: 50, side: "no", oraclePrice: 69000, oracleTs: 52, oracleSource: "pyth-onchain x", signature: "r" }], trades, app: "https://x", generatedAt: 200 });
   assert.strictEqual(log.open.length, log.stats.openMarkets);
   assert.strictEqual(log.open.length, 2);
+  assert.strictEqual(log.stats.expiredUnlogged, 0);
+});
+
+test("buildResolutionLog: markets > 1 day past expiry with no logged resolution are not open (expiredUnlogged)", () => {
+  const log = buildResolutionLog({ created, resolved: [], trades, generatedAt: 100 + 86400 + 1 });
+  assert.strictEqual(log.stats.openMarkets, 0);
+  assert.strictEqual(log.open.length, 0);
+  assert.strictEqual(log.stats.expiredUnlogged, 3);
 });

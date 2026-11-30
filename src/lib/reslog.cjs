@@ -3,6 +3,7 @@
 // reads. Also scores the pricing engine: Brier score of the seed fair price vs outcome, and calibration buckets.
 const SCHEMA = "strikebook.resolution-log/v1"; // v1 + additive `trades` / `stats.traction` (M2 edge-trader)
 const { tradeStats } = require("./trader.cjs");
+const STALE_SECS = 86400;
 
 function buildResolutionLog({ created = [], resolved = [], claims = [], trades = [], generatedAt = Math.floor(Date.now() / 1000), cluster = "devnet", program, app }) {
   const byMarket = new Map(created.map((c) => [c.market, c]));
@@ -47,15 +48,18 @@ function buildResolutionLog({ created = [], resolved = [], claims = [], trades =
   const assets = {};
   for (const r of rows) { assets[r.asset] = assets[r.asset] || { resolved: 0, yes: 0 }; assets[r.asset].resolved++; if (r.side === "yes") assets[r.asset].yes++; }
 
+  // A market more than STALE_SECS past expiry with no logged resolution is not "open" (e.g. resolved on-chain while the
+  // resolution log line was lost): count it separately so the dashboard never shows phantom open markets.
+  const open = openMarkets({ created, seen, trades, app }).filter((m) => !(m.endTs < generatedAt - STALE_SECS));
   return {
     schema: SCHEMA, generatedAt, cluster, program: program || null, app: app || null,
     rule: "YES iff the first Pyth PriceUpdateV2 print with publish_time >= expiry is strictly above the strike",
     stats: { created: created.length, resolved: rows.length, yes: rows.filter((r) => r.side === "yes").length, no: rows.filter((r) => r.side === "no").length,
       ladders: ladders.length, assets, oracleSources: sources,
       brier: brier == null ? null : +brier.toFixed(4), brierCoinFlip: 0.25, calibration: buckets,
-      openMarkets: created.filter((c) => !seen.has(c.market)).length, traction: tradeStats(trades) },
+      openMarkets: open.length, expiredUnlogged: created.filter((c) => c.market && !seen.has(c.market)).length - open.length, traction: tradeStats(trades) },
     ladders, resolutions: rows,
-    open: openMarkets({ created, seen, trades, app }),
+    open,
     trades: trades.filter((t) => t.signature && !t.dry).sort((a, b) => b.at - a.at).map((t) => ({ at: t.at, market: t.market, name: t.name, asset: t.asset,
       action: t.action === "sell" ? "sell" : "buy", side: t.side,
       amountUsdc: (t.action === "sell" ? t.quotedOut : t.amountIn) / 1e6, tokensOut: (t.action === "sell" ? t.amountIn : t.quotedOut) / 1e6, feeUsdc: t.fee / 1e6, pModel: t.pModel, ammBefore: t.ammBefore,
