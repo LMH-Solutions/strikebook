@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.687
+This is the StrikeBook code walkthrough.
+
+00:00:02.687 --> 00:00:05.575
+The repo lives at LMH-Solutions/strikebook.
+
+00:00:05.575 --> 00:00:07.925
+Everything is plain Node and React.
+
+00:00:07.925 --> 00:00:12.895
+There is no custom Rust program: we use the official pm-AMM SDK on devnet.
+
+00:00:12.895 --> 00:00:25.724
+Source is in src/lib for pure logic, src/cli for commands, the keeper and trader at the top level, a scripts folder for the scheduler and site build, and docs, which is the GitHub Pages site.
+
+00:00:26.224 --> 00:00:38.246
+Pricing is in pricing.cjs The probability that spot finishes above a strike is the digital option value, capital phi of d two, using the live Pyth price and seven-day realised hourly volatility.
+
+00:00:38.246 --> 00:00:50.454
+Ladder.cjs turns target probabilities, like twenty five, fifty and seventy five percent, into rounded strikes, sets each market's initial price to fair value, and snaps expiries to a six hour grid.
+
+00:00:50.954 --> 00:00:53.054
+pmamm.cjs wraps the SDK clients.
+
+00:00:53.054 --> 00:01:06.111
+It refuses to sign against any mainnet RPC, ports the official exact-quote helpers so every trade has a slippage bound, and confirms transactions by polling, because free devnet RPCs drop websockets.
+
+00:01:06.111 --> 00:01:12.016
+Create market, deposit liquidity, swap, resolve, and claim all go through this one module.
+
+00:01:12.516 --> 00:01:17.454
+The roller decides what each tick does, with no I/O, so it is fully unit tested.
+
+00:01:17.454 --> 00:01:23.813
+pm-AMM has no close-market instruction, so every market costs about 0.036 devnet SOL of rent, for good.
+
+00:01:23.813 --> 00:01:32.332
+The roller keeps one live ladder per asset, rolls it only after expiry, and sizes it to the SOL actually in the wallet, centre rung first.
+
+00:01:32.332 --> 00:01:45.605
+When the shared pm-AMM faucet stops dripping SOL because its authority hit its reserve, a new top-up module moves devnet SOL from our own test wallets, never below each wallet's floor, so rolls recover on their own.
+
+00:01:46.105 --> 00:01:53.704
+Resolution is in resolver.cjs At expiry the keeper reads the first Pyth price update with a publish time at or after the deadline.
+
+00:01:53.704 --> 00:01:57.036
+YES wins only if that price is strictly above the strike.
+
+00:01:57.036 --> 00:02:09.545
+Every rung of a ladder settles on the same print, and if the on-chain print is not available in time, a Coinbase one-minute candle is used, but only once the candle is closed, and the source is labelled in the log.
+
+00:02:09.545 --> 00:02:14.922
+Claims run liquidity residuals and winnings, and recycle the mock USDC into the next ladder.
+
+00:02:15.422 --> 00:02:25.164
+The scheduler, tick-loop.sh, runs one instance under flock, every fifteen minutes on the quarter hour plus thirty seconds, so expiries resolve inside the oracle window.
+
+00:02:25.164 --> 00:02:34.152
+Each pass resolves, claims, rolls, runs the edge trader, scans traction, rebuilds the site, and commits only its own files before a pull, rebase, and push.
+
+00:02:34.152 --> 00:02:36.066
+Here are recent ticks in the log.
+
+00:02:36.566 --> 00:02:44.361
+The edge trader prices every open rung with the same model, and trades only when the pm-AMM price is more than the fee plus three points away.
+
+00:02:44.361 --> 00:02:51.717
+It inverts the curve to size the trade, so the price lands just short of fair value, and it sells inventory back when the model flips.
+
+00:02:51.717 --> 00:02:55.340
+It is our own wallet, and the traction scanner labels it that way.
+
+00:02:55.840 --> 00:03:09.296
+Tests: forty nine Node tests cover pricing, ladders, the roller, top-ups, resolution, the trader and the traction classifier, plus the vitest suite for the React app, and a headless Chrome end-to-end script that trades on real devnet.
+
+00:03:09.296 --> 00:03:14.299
+Next steps are outside testers, Blinks, more assets, and upstreaming the Pyth resolver.
+
+00:03:14.299 --> 00:03:15.450
+Thanks for watching.

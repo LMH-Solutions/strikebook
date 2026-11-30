@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.485
+Crypto trades around the clock, but there is no simple, fair way to bet on where Solana or Bitcoin will be at 1 PM today.
+
+00:00:07.485 --> 00:00:08.845
+StrikeBook fixes that.
+
+00:00:08.845 --> 00:00:14.351
+It is a perps-priced strike market keeper, built on the Predict pm-AMM, on Solana devnet.
+
+00:00:14.851 --> 00:00:17.471
+Short-dated binary markets have two problems.
+
+00:00:17.471 --> 00:00:19.276
+Order books for them are empty.
+
+00:00:19.276 --> 00:00:25.565
+And constant-product or LMSR liquidity providers get run over near expiry, when the outcome is almost known.
+
+00:00:25.565 --> 00:00:34.183
+The pm-AMM was designed for exactly this case: its curve assumes Gaussian score dynamics, and the log distance from spot to strike is that Gaussian.
+
+00:00:34.183 --> 00:00:37.851
+So strike markets are the asset class the pm-AMM was built for.
+
+00:00:38.351 --> 00:00:48.720
+Every six hours, our keeper reads the live Pyth price and realised volatility, and seeds a fresh ladder of "Will SOL be above K at time T" markets, priced at fair digital option value.
+
+00:00:48.720 --> 00:00:56.103
+At expiry it resolves each market from the first Pyth print after the deadline, publishes the proof, and claims the liquidity back.
+
+00:00:56.103 --> 00:01:03.147
+When the on-chain print does not land inside the window, it falls back to a closed Coinbase one-minute candle, and labels it.
+
+00:01:03.147 --> 00:01:15.713
+So far the keeper has created one hundred and sixty eight markets and resolved one hundred and sixty five on its own: twenty nine from Pyth on-chain, the rest by the labelled fallback, which is the next thing we are fixing.
+
+00:01:15.713 --> 00:01:19.545
+The seed prices score a Brier of 0.19, against 0.25 for a coin flip.
+
+00:01:20.045 --> 00:01:22.093
+The web app runs on GitHub Pages.
+
+00:01:22.093 --> 00:01:27.057
+It makes a devnet burner wallet in the browser, or connects Phantom or Backpack.
+
+00:01:27.057 --> 00:01:30.656
+These are this morning's live ladders, made by the keeper.
+
+00:01:30.656 --> 00:01:39.405
+Here, one of our own test burners, which we label as ours, picks the Bitcoin rung, gets an exact pm-AMM quote, and buys ten mock USDC of YES.
+
+00:01:39.405 --> 00:01:42.694
+The price moves from fifty two to fifty five percent.
+
+00:01:42.694 --> 00:01:45.734
+Then it sells half back from the positions table.
+
+00:01:45.734 --> 00:01:47.472
+After expiry, winners claim.
+
+00:01:47.472 --> 00:01:48.527
+It is play money.
+
+00:01:48.527 --> 00:01:54.297
+A new tester needs a little devnet SOL for fees, from the pm-AMM faucet or faucet.solana.com.
+
+00:01:54.797 --> 00:01:56.009
+Now, the honest part.
+
+00:01:56.009 --> 00:02:06.394
+The pm-AMM bounty weighs traction, so we built a traction scanner that reads every on-chain transaction on every StrikeBook market, and splits our own wallets from outside wallets.
+
+00:02:06.394 --> 00:02:12.221
+Our keeper, our edge-trading bot, and our test burners account for six hundred and sixty five trades.
+
+00:02:12.221 --> 00:02:14.818
+Outside wallets: two trades, from one wallet.
+
+00:02:14.818 --> 00:02:18.914
+We publish our wallet list, and we never count our own volume as users.
+
+00:02:18.914 --> 00:02:22.376
+Our trader bot shows the price-correction mechanism working.
+
+00:02:22.376 --> 00:02:24.684
+It is not organic demand, and we say so.
+
+00:02:25.184 --> 00:02:36.304
+The path from here: more assets and expiries, Solana Blinks so a ladder can be shared and traded from a post, a small keeper fee per ladder, and mainnet once the pm-AMM oracle path is settled.
+
+00:02:36.304 --> 00:02:42.965
+Our Pyth resolver is open source and can go upstream to the pm-AMM, where an oracle is the number one open problem.
+
+00:02:43.465 --> 00:02:44.143
+StrikeBook.
+
+00:02:44.143 --> 00:02:47.839
+Fair-priced strike ladders, resolved by Pyth, on the pm-AMM.
+
+00:02:47.839 --> 00:02:49.996
+Try it on devnet at the link below.
+
+00:02:49.996 --> 00:02:52.091
+The code is open source on GitHub.
+
+00:02:52.091 --> 00:02:53.323
+Thanks for watching.
