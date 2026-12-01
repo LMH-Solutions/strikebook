@@ -1,6 +1,6 @@
 {
   "schema": "strikebook.resolution-log/v1",
-  "generatedAt": 1796165299,
+  "generatedAt": 1796166594,
   "cluster": "devnet",
   "program": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "app": "https://pm-amm-devnet.vercel.app",
@@ -77,18 +77,18 @@
     "openMarkets": 2,
     "expiredUnlogged": 4,
     "traction": {
-      "trades": 687,
-      "volumeUsdc": 5777.85068,
-      "feesUsdc": 115.762718,
-      "lpFeesUsdc": 57.881359,
+      "trades": 691,
+      "volumeUsdc": 5810.503168,
+      "feesUsdc": 116.417418,
+      "lpFeesUsdc": 58.208709,
       "markets": 135,
-      "yes": 243,
-      "no": 444,
-      "sells": 54,
-      "meanGapClosed": 0.0886,
-      "expectedEdgeUsdc": 1102.490572,
+      "yes": 245,
+      "no": 446,
+      "sells": 56,
+      "meanGapClosed": 0.0884,
+      "expectedEdgeUsdc": 1111.207635,
       "firstAt": 1793628172,
-      "lastAt": 1796165296
+      "lastAt": 1796166591
     }
   },
   "ladders": [
@@ -7475,11 +7475,11 @@
         "depositUsdc": 100
       },
       "amm": {
-        "yes": 0.246428,
-        "at": 1796165292,
-        "trades": 8,
-        "spot": 59818.568781660004,
-        "sigmaAnnual": 0.526099
+        "yes": 0.191136,
+        "at": 1796166586,
+        "trades": 10,
+        "spot": 59811.535957550004,
+        "sigmaAnnual": 0.521772
       },
       "url": "https://pm-amm-devnet.vercel.app/market/177239571957483"
     },
@@ -7499,16 +7499,88 @@
         "depositUsdc": 100
       },
       "amm": {
-        "yes": 0.327892,
-        "at": 1796165296,
-        "trades": 7,
-        "spot": 72.13775866,
-        "sigmaAnnual": 0.608914
+        "yes": 0.2084,
+        "at": 1796166591,
+        "trades": 9,
+        "spot": 72.42154625,
+        "sigmaAnnual": 0.605169
       },
       "url": "https://pm-amm-devnet.vercel.app/market/31901342970882"
     }
   ],
   "trades": [
+    {
+      "at": 1796166591,
+      "market": "CE598sYnNTF5sUEJMbx7Qxy19YyUpSVZCrURotFfbR1L",
+      "name": "SOL>73@1796169600",
+      "asset": "SOL",
+      "action": "buy",
+      "side": "no",
+      "amountUsdc": 20,
+      "tokensOut": 26.171177,
+      "feeUsdc": 0.4,
+      "pModel": 0.088883,
+      "ammBefore": 0.29649,
+      "ammAfter": 0.2084,
+      "spot": 72.42154625,
+      "sigmaAnnual": 0.605169,
+      "tx": "StFCHpCft1oxPu4edndTg5eN9G4GNGMcVP4716QzkaDMYEFXZrPDeCCBVZ88rVtMhZWh5EHBBxVdN3Tnb5HbRNJ",
+      "outcome": null
+    },
+    {
+      "at": 1796166589,
+      "market": "CE598sYnNTF5sUEJMbx7Qxy19YyUpSVZCrURotFfbR1L",
+      "name": "SOL>73@1796169600",
+      "asset": "SOL",
+      "action": "sell",
+      "side": "yes",
+      "amountUsdc": 2.562344,
+      "tokensOut": 8.378103,
+      "feeUsdc": 0.052292,
+      "pModel": 0.088883,
+      "ammBefore": 0.327892,
+      "ammAfter": 0.29649,
+      "spot": 72.42154625,
+      "sigmaAnnual": 0.605169,
+      "tx": "61R5aUCSAFnHjxQLukSwg6uB7M4e7K8ug8VS8XPoYQZbjdynz2pjVXUEjdKLdUdcKtogkL2TDjHFFFFMhcM1JSom",
+      "outcome": null
+    },
+    {
+      "at": 1796166586,
+      "market": "44itMJchPFMeCTiRcY1t6rdAULtNXXikbzRLG62GfBEF",
+      "name": "BTC>60400@1796169600",
+      "asset": "BTC",
+      "action": "buy",
+      "side": "no",
+      "amountUsdc": 8.606452,
+      "tokensOut": 10.644449,
+      "feeUsdc": 0.172129,
+      "pModel": 0.027368,
+      "ammBefore": 0.224662,
+      "ammAfter": 0.191136,
+      "spot": 59811.535957550004,
+      "sigmaAnnual": 0.521772,
+      "tx": "kLeKqJqcXLQJFCMemVKXfnTHe7wJn5WPZaw3rE5H7zRqqupu3c8o8SgRRyLC2pq8yGYv2SHkWf56ks3E1NnwzvY",
+      "outcome": null
+    },
+    {
+      "at": 1796166584,
+      "market": "44itMJchPFMeCTiRcY1t6rdAULtNXXikbzRLG62GfBEF",
+      "name": "BTC>60400@1796169600",
+      "asset": "BTC",
+      "action": "sell",
+      "side": "yes",
+      "amountUsdc": 1.483692,
+      "tokensOut": 6.430066,
+      "feeUsdc": 0.030279,
+      "pModel": 0.027368,
+      "ammBefore": 0.246428,
+      "ammAfter": 0.224662,
+      "spot": 59811.535957550004,
+      "sigmaAnnual": 0.521772,
+      "tx": "4MB4WQcK2MQg2kKQNw3zYbmBQmMcCUMKf6LRB7rBraVtFMEw9MLd8qW6CSX83jY5VxPyBZC1Fq7cruY72oYq85zQ",
+      "outcome": null
+    },
     {
       "at": 1796165296,
       "market": "CE598sYnNTF5sUEJMbx7Qxy19YyUpSVZCrURotFfbR1L",
