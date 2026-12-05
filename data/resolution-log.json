@@ -1,6 +1,6 @@
 {
   "schema": "strikebook.resolution-log/v1",
-  "generatedAt": 1796512557,
+  "generatedAt": 1796514239,
   "cluster": "devnet",
   "program": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "app": "https://pm-amm-devnet.vercel.app",
@@ -77,18 +77,18 @@
     "openMarkets": 4,
     "expiredUnlogged": 4,
     "traction": {
-      "trades": 850,
-      "volumeUsdc": 7997.587675,
-      "feesUsdc": 160.382664,
-      "lpFeesUsdc": 80.191332,
-      "markets": 155,
-      "yes": 302,
-      "no": 548,
+      "trades": 853,
+      "volumeUsdc": 8019.339675,
+      "feesUsdc": 160.817704,
+      "lpFeesUsdc": 80.408852,
+      "markets": 156,
+      "yes": 304,
+      "no": 549,
       "sells": 108,
-      "meanGapClosed": 0.0835,
-      "expectedEdgeUsdc": 1680.805115,
+      "meanGapClosed": 0.0834,
+      "expectedEdgeUsdc": 1681.798356,
       "firstAt": 1793628172,
-      "lastAt": 1796512549
+      "lastAt": 1796514231
     }
   },
   "ladders": [
@@ -8718,11 +8718,11 @@
         "depositUsdc": 100
       },
       "amm": {
-        "yes": 0.107001,
-        "at": 1796512549,
-        "trades": 2,
+        "yes": 0.031524,
+        "at": 1796514231,
+        "trades": 3,
         "spot": 42938.04628759,
-        "sigmaAnnual": 1.113025
+        "sigmaAnnual": 1.111971
       },
       "url": "https://pm-amm-devnet.vercel.app/market/139641174814896"
     },
@@ -8742,11 +8742,11 @@
         "depositUsdc": 100
       },
       "amm": {
-        "yes": 0.5014,
-        "at": 1796499838,
-        "trades": 0,
-        "spot": 42916.39522209,
-        "sigmaAnnual": 1.1072012703718368
+        "yes": 0.530823,
+        "at": 1796514228,
+        "trades": 1,
+        "spot": 42938.04628759,
+        "sigmaAnnual": 1.111971
       },
       "url": "https://pm-amm-devnet.vercel.app/market/126636924625078"
     },
@@ -8766,11 +8766,11 @@
         "depositUsdc": 100
       },
       "amm": {
-        "yes": 0.27486,
-        "at": 1796512547,
-        "trades": 5,
-        "spot": 56.11645728,
-        "sigmaAnnual": 1.138053
+        "yes": 0.312935,
+        "at": 1796514226,
+        "trades": 6,
+        "spot": 56.25205912,
+        "sigmaAnnual": 1.137803
       },
       "url": "https://pm-amm-devnet.vercel.app/market/240972780834285"
     },
@@ -8800,6 +8800,60 @@
     }
   ],
   "trades": [
+    {
+      "at": 1796514231,
+      "market": "FzCF8z9FUrZNXD8o7vkP6nv2BZ4Rr77rPz88WDiRXQoG",
+      "name": "BTC>43600@1796515200",
+      "asset": "BTC",
+      "action": "buy",
+      "side": "no",
+      "amountUsdc": 18.233,
+      "tokensOut": 19.078485,
+      "feeUsdc": 0.36466,
+      "pModel": 0.006546,
+      "ammBefore": 0.107001,
+      "ammAfter": 0.031524,
+      "spot": 42938.04628759,
+      "sigmaAnnual": 1.111971,
+      "tx": "25Gze6hpdsVdYD4XUGwFvMzH8C2xu2xeXEkJZc9UTVdj8jj3QwonemwQfrT2FBGBiKhiKVRR51DLvGCsTwoo3rth",
+      "outcome": null
+    },
+    {
+      "at": 1796514228,
+      "market": "9BHyXzdHryrT7UvNPAB9t2vcnSTTcukdabAh8rUH6EJx",
+      "name": "BTC>42900@1796515200",
+      "asset": "BTC",
+      "action": "buy",
+      "side": "yes",
+      "amountUsdc": 2.442,
+      "tokensOut": 4.636902,
+      "feeUsdc": 0.04884,
+      "pModel": 0.555811,
+      "ammBefore": 0.5014,
+      "ammAfter": 0.530823,
+      "spot": 42938.04628759,
+      "sigmaAnnual": 1.111971,
+      "tx": "2EmK2wd84kw9BsBF1fNoUgQTmkGJ1xPDsPdKs5tvc3dNPvCXVAofukM3FTBkEibRLNNQYByyrMfsDi6DEv7dBK6A",
+      "outcome": null
+    },
+    {
+      "at": 1796514226,
+      "market": "bnbvE7wMjsmTTYF1WXmz8d4yU8WjrbWrWuKAKTGSYhu",
+      "name": "SOL>56.4@1796515200",
+      "asset": "SOL",
+      "action": "buy",
+      "side": "yes",
+      "amountUsdc": 1.077,
+      "tokensOut": 3.593582,
+      "feeUsdc": 0.02154,
+      "pModel": 0.337933,
+      "ammBefore": 0.27486,
+      "ammAfter": 0.312935,
+      "spot": 56.25205912,
+      "sigmaAnnual": 1.137803,
+      "tx": "2PakGXKKmN2M4cGp5N7PJ6UdZmUe6rwcNM9vNeQQSvB9HwoMHZFV2twz9j7avMRGVRvRwts7Q2QdE6mf7BPK1VpG",
+      "outcome": null
+    },
     {
       "at": 1796512549,
       "market": "FzCF8z9FUrZNXD8o7vkP6nv2BZ4Rr77rPz88WDiRXQoG",
