@@ -1,6 +1,6 @@
 {
   "schema": "strikebook.resolution-log/v1",
-  "generatedAt": 1796587356,
+  "generatedAt": 1796593343,
   "cluster": "devnet",
   "program": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "app": "https://pm-amm-devnet.vercel.app",
@@ -77,18 +77,18 @@
     "openMarkets": 4,
     "expiredUnlogged": 4,
     "traction": {
-      "trades": 893,
-      "volumeUsdc": 8622.777186,
-      "feesUsdc": 172.915958,
-      "lpFeesUsdc": 86.457979,
-      "markets": 166,
+      "trades": 896,
+      "volumeUsdc": 8676.480186,
+      "feesUsdc": 173.990018,
+      "lpFeesUsdc": 86.995009,
+      "markets": 167,
       "yes": 332,
-      "no": 561,
+      "no": 564,
       "sells": 118,
-      "meanGapClosed": 0.0833,
-      "expectedEdgeUsdc": 1890.763003,
+      "meanGapClosed": 0.0832,
+      "expectedEdgeUsdc": 1894.293417,
       "firstAt": 1793628172,
-      "lastAt": 1796587347
+      "lastAt": 1796593333
     }
   },
   "ladders": [
@@ -9234,11 +9234,11 @@
         "depositUsdc": 100
       },
       "amm": {
-        "yes": 0.129045,
-        "at": 1796587345,
-        "trades": 2,
+        "yes": 0.078745,
+        "at": 1796593330,
+        "trades": 3,
         "spot": 46115.02102926,
-        "sigmaAnnual": 1.156241
+        "sigmaAnnual": 1.1544
       },
       "url": "https://pm-amm-devnet.vercel.app/market/31419873556777"
     },
@@ -9258,11 +9258,11 @@
         "depositUsdc": 100
       },
       "amm": {
-        "yes": 0.363041,
-        "at": 1796587344,
-        "trades": 2,
+        "yes": 0.294805,
+        "at": 1796593328,
+        "trades": 3,
         "spot": 46115.02102926,
-        "sigmaAnnual": 1.156241
+        "sigmaAnnual": 1.1544
       },
       "url": "https://pm-amm-devnet.vercel.app/market/127199558115438"
     },
@@ -9282,11 +9282,11 @@
         "depositUsdc": 100
       },
       "amm": {
-        "yes": 0.2427,
-        "at": 1796580757,
-        "trades": 0,
-        "spot": 61.70838749,
-        "sigmaAnnual": 1.1806649139508485
+        "yes": 0.177636,
+        "at": 1796593333,
+        "trades": 1,
+        "spot": 61.792740970000004,
+        "sigmaAnnual": 1.176477
       },
       "url": "https://pm-amm-devnet.vercel.app/market/43827533961641"
     },
@@ -9316,6 +9316,60 @@
     }
   ],
   "trades": [
+    {
+      "at": 1796593333,
+      "market": "8PC5D6KKhQYqD2ygyLBJRn5T37yoLjMPythfimfBypjF",
+      "name": "SOL>63@1796601600",
+      "asset": "SOL",
+      "action": "buy",
+      "side": "no",
+      "amountUsdc": 13.703,
+      "tokensOut": 16.980891,
+      "feeUsdc": 0.27406,
+      "pModel": 0.152638,
+      "ammBefore": 0.2427,
+      "ammAfter": 0.177636,
+      "spot": 61.792740970000004,
+      "sigmaAnnual": 1.176477,
+      "tx": "3EgD3WxGrvRDjMD6qSGR1ZwhZEEyQyFPZPmiPMMUQte6izcRdMES22NGC4dE15sMa2Ck47xUnW5LdL1pY6tTke4n",
+      "outcome": null
+    },
+    {
+      "at": 1796593330,
+      "market": "4NYjniNsi8y3P5d8CuGX5oivPhbHe9wZAJmmyVA5JhnH",
+      "name": "BTC>47600@1796601600",
+      "asset": "BTC",
+      "action": "buy",
+      "side": "no",
+      "amountUsdc": 20,
+      "tokensOut": 21.835915,
+      "feeUsdc": 0.4,
+      "pModel": 0.04414,
+      "ammBefore": 0.129045,
+      "ammAfter": 0.078745,
+      "spot": 46115.02102926,
+      "sigmaAnnual": 1.1544,
+      "tx": "kBUCbix3gqvi4VX8DSc1NkJgAd1i7sf86argoBaUdect21Rz8VJ6jrFUTGKu8fGewqf9y2AC59f2RS47kyKhPHs",
+      "outcome": null
+    },
+    {
+      "at": 1796593328,
+      "market": "hvu3jDE7BzrTm2rx45QgCxNUQ2GZKYZBCFjyDe2m1dm",
+      "name": "BTC>46700@1796601600",
+      "asset": "BTC",
+      "action": "buy",
+      "side": "no",
+      "amountUsdc": 20,
+      "tokensOut": 29.186098,
+      "feeUsdc": 0.4,
+      "pModel": 0.247163,
+      "ammBefore": 0.363041,
+      "ammAfter": 0.294805,
+      "spot": 46115.02102926,
+      "sigmaAnnual": 1.1544,
+      "tx": "2kkHxwZNReEk1xE7CD5yTQHxHnbgFwAm6yCpW1RzNdqMdVagLHzDTM2NxZerhLzNJnJk13824GSX1KGzk63abUuG",
+      "outcome": null
+    },
     {
       "at": 1796587347,
       "market": "Ch4J36RXZWEoyKJtt79svGkkNAGnTUy32ZdHDTfEV8Ah",
