@@ -8,12 +8,12 @@ td,th{padding:4px 8px;border-bottom:1px solid #e3e3e3;text-align:left;font-varia
 <p><a href="app/"><b>Open markets &amp; trade panel (beta) →</b></a> · <a href="app/#try"><b>Try it on devnet in 60 seconds</b></a> (burner wallet + faucet, play money) · <a href="#honest-traction">ours vs outside traction</a></p>
 <p>Short-dated binary strike markets ("Will SOL be above $K at T?") on the Predict pm-AMM, seeded at a fair digital-option price from the
 live Pyth mark and realised vol, and <b>resolved by a keeper from the Pyth oracle</b>. Every resolution below carries its oracle proof and devnet transactions.</p>
-<p><small>Rule: YES iff the first Pyth PriceUpdateV2 print with publish_time &gt;= expiry is strictly above the strike. Program <code>GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y</code>. Log generated 2026-12-08T19:44:58Z · schema <code>strikebook.resolution-log/v1</code> ·
+<p><small>Rule: YES iff the first Pyth PriceUpdateV2 print with publish_time &gt;= expiry is strictly above the strike. Program <code>GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y</code>. Log generated 2026-12-08T21:36:39Z · schema <code>strikebook.resolution-log/v1</code> ·
 <a href="resolution-log.json">raw JSON</a></small></p>
 <div class="kpi"><div><b>243</b>markets resolved</div><div><b>132</b>ladders</div><div><b>73 / 170</b>YES / NO</div>
 <div><b>0.205</b>Brier (seed fair)<br><small>coin flip = 0.250</small></div><div><b>4</b>open markets</div></div>
 <h2 id="honest-traction">Honest traction: our wallets vs outside wallets</h2>
-<p><small>Every finalized devnet transaction on every StrikeBook market account, scanned on-chain (<code>npm run traction</code>, last scan 2026-12-08T19:44:58Z).
+<p><small>Every finalized devnet transaction on every StrikeBook market account, scanned on-chain (<code>npm run traction</code>, last scan 2026-12-08T21:36:36Z).
 Our own keeper, trader bot and E2E test burners are listed in <a href="https://github.com/LMH-Solutions/strikebook/blob/main/data/team-wallets.json">team-wallets.json</a> and are <b>never</b> counted as outside activity.</small></p>
 <div class="kpi"><div><b>250</b>markets created</div><div><b>242</b>resolved</div><div><b>2</b>outside trades</div>
 <div><b>4.00</b>outside volume (mUSDC)</div><div><b>1</b>outside wallets</div><div><b>0.0%</b>outside share of volume</div></div>
@@ -25,10 +25,18 @@ Our own keeper, trader bot and E2E test burners are listed in <a href="https://g
 and buys the cheap side when the pm-AMM price is more than fee + 3 pts away, moving the price back toward the model. When the model flips against
 inventory it already holds (the AMM bid, net of fee, beats the model's hold value), it sells part of that inventory back to the pool (exact-quote sized). It pays the real 2% swap fee
 (half to the market creator/LP, half to the protocol).</small></p>
-<div class="kpi"><div><b>999</b>trades</div><div><b>10080.20</b>volume (mUSDC)</div><div><b>202.129</b>swap fees (mUSDC)</div>
-<div><b>101.065</b>fees to LP</div><div><b>191</b>markets traded</div>
+<div class="kpi"><div><b>1003</b>trades</div><div><b>10114.26</b>volume (mUSDC)</div><div><b>202.815</b>swap fees (mUSDC)</div>
+<div><b>101.407</b>fees to LP</div><div><b>191</b>markets traded</div>
 <div><b>8.1 pts</b>mean mispricing closed / trade</div></div>
-<table><tr><th>Time (UTC)</th><th>Market</th><th>Side</th><th>mUSDC</th><th>Model YES</th><th>AMM YES before → after</th><th>Fee</th><th>Outcome</th><th>Tx</th></tr><tr><td>2026-12-08T19:44:44Z</td><td>SOL&gt;60.2@1796774400</td><td class="yes">SELL YES</td>
+<table><tr><th>Time (UTC)</th><th>Market</th><th>Side</th><th>mUSDC</th><th>Model YES</th><th>AMM YES before → after</th><th>Fee</th><th>Outcome</th><th>Tx</th></tr><tr><td>2026-12-08T20:03:28Z</td><td>SOL&gt;60.2@1796774400</td><td class="no">BUY NO</td>
+<td>11.39</td><td>44.0%</td><td>50.9% → 46.5%</td><td>0.2279</td>
+<td>open</td><td><a href="https://solscan.io/tx/2Gc9xXrNNgfuvev4AxqB97Afp5PqqjbXkY3GGX67q9KMH5zP5yMCvtBVUJEbTu34DhmEiWLY99wLxQgeL81fsacC?cluster=devnet">2Gc9xXrN…</a></td></tr><tr><td>2026-12-08T20:03:26Z</td><td>SOL&gt;60.2@1796774400</td><td class="yes">SELL YES</td>
+<td>9.16</td><td>44.0%</td><td>54.4% → 50.9%</td><td>0.1870</td>
+<td>open</td><td><a href="https://solscan.io/tx/2DEM4R8Py5JX65m5NT2aFqj54TVQBJjRYnesuweSjsWhTbqv1NZYU5L2hkijxjhiaVtvc8PqbS17mQAdouhtMAZr?cluster=devnet">2DEM4R8P…</a></td></tr><tr><td>2026-12-08T20:03:24Z</td><td>SOL&gt;61.4@1796774400</td><td class="no">BUY NO</td>
+<td>11.36</td><td>17.8%</td><td>24.5% → 20.3%</td><td>0.2271</td>
+<td>open</td><td><a href="https://solscan.io/tx/3tKf9bvtjHHvTRTHsZEYwS7JrreHujXtScY7ZNXi6XGpEJNo5fFBGrMT39xU4paGW8e88ohThiaWG97aBApwzVYj?cluster=devnet">3tKf9bvt…</a></td></tr><tr><td>2026-12-08T20:03:23Z</td><td>SOL&gt;61.4@1796774400</td><td class="yes">SELL YES</td>
+<td>2.15</td><td>17.8%</td><td>27.3% → 24.5%</td><td>0.0439</td>
+<td>open</td><td><a href="https://solscan.io/tx/3oHPuzMnMaSqWWqrKzb8xVXJrkPxXZwVSrTneuRjmkfAw16BNc3ZiBr1nfbjnHqT7x6FKnx8PJDmMC5koVqrcuUK?cluster=devnet">3oHPuzMn…</a></td></tr><tr><td>2026-12-08T19:44:44Z</td><td>SOL&gt;60.2@1796774400</td><td class="yes">SELL YES</td>
 <td>20.12</td><td>52.5%</td><td>61.2% → 54.4%</td><td>0.4105</td>
 <td>open</td><td><a href="https://solscan.io/tx/43FWMkSZ4Pfz1hrowRTJAWDZq2FGNsBWyXbfxy6AaGiaYbLHPTbmvX8AVK8P2bivUACxCkAWZNUDD3v6BZpiujmY?cluster=devnet">43FWMkSZ…</a></td></tr><tr><td>2026-12-08T19:44:42Z</td><td>BTC&gt;47000@1796774400</td><td class="yes">BUY YES</td>
 <td>20.00</td><td>69.7%</td><td>61.2% → 66.7%</td><td>0.4000</td>
@@ -70,15 +78,7 @@ inventory it already holds (the AMM bid, net of fee, beats the model's hold valu
 <td>1.02</td><td>9.7%</td><td>32.3% → 32.0%</td><td>0.0203</td>
 <td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/3zCVZfq5rmRH1iGZy4bh16xnTBmr1ueqt5AViFFQg3YxjnwiGziyk3xj89UwM1ZdGRfzZemWCyLYU9fCx1eFiz1N?cluster=devnet">3zCVZfq5…</a></td></tr><tr><td>2026-12-08T14:45:57Z</td><td>SOL&gt;61.8@1796752800</td><td class="no">BUY NO</td>
 <td>15.25</td><td>3.9%</td><td>12.4% → 9.0%</td><td>0.3050</td>
-<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/4AAcZfw4fZ14mizCTeqpfSD1WKfmmGUUX1FhQncZ3oyBkqK3aSV68neqZHxydrUpShYLDMW65CrRbStJYuZW7fsc?cluster=devnet">4AAcZfw4…</a></td></tr><tr><td>2026-12-08T14:45:55Z</td><td>SOL&gt;60.6@1796752800</td><td class="no">BUY NO</td>
-<td>20.00</td><td>18.5%</td><td>38.4% → 32.3%</td><td>0.4000</td>
-<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/5ATkSjvr2uvPrtYsNVfSTftN5rsb1Wku9Z4KKZkFySTL6S1rSohVUKAN4FG7QPnxuLduqu1APA6KGdPE4cBsbFvU?cluster=devnet">5ATkSjvr…</a></td></tr><tr><td>2026-12-08T14:30:47Z</td><td>SOL&gt;60.6@1796752800</td><td class="no">SELL NO</td>
-<td>21.02</td><td>36.9%</td><td>31.9% → 38.4%</td><td>0.4289</td>
-<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/Yc2oUJGjj2ce8nEaAVBDEKuaguezB1GFFtBg1ZbjJaCX59zCBmdATJymReMCwjpuovP4ab9hEz7AdNX7FGSyPfd?cluster=devnet">Yc2oUJGj…</a></td></tr><tr><td>2026-12-08T14:24:54Z</td><td>BTC&gt;48500@1796752800</td><td class="no">BUY NO</td>
-<td>6.09</td><td>20.2%</td><td>25.2% → 22.7%</td><td>0.1218</td>
-<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/2NkNeFUQZLHRALtLEV72PSBY41MWvmM2tu9eQa1N9c6qg7WNYWY5UdLSxky8BVRQtgpowuJbM8kd8EUcTSYaA1TE?cluster=devnet">2NkNeFUQ…</a></td></tr><tr><td>2026-12-08T14:01:00Z</td><td>SOL&gt;60.6@1796752800</td><td class="no">BUY NO</td>
-<td>10.52</td><td>26.2%</td><td>34.7% → 31.9%</td><td>0.2104</td>
-<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/4574dkJP1vKiqaNBksC2pnYwPZtnVVGffs5jSuBgrVd5DXRHfMziAt6isHhTb7AQf87arTMMAKH3tx2iTa2XPkfs?cluster=devnet">4574dkJP…</a></td></tr></table>
+<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/4AAcZfw4fZ14mizCTeqpfSD1WKfmmGUUX1FhQncZ3oyBkqK3aSV68neqZHxydrUpShYLDMW65CrRbStJYuZW7fsc?cluster=devnet">4AAcZfw4…</a></td></tr></table>
 <h2>Ladders</h2><section><h3>BTC · expiry 2026-12-08T18:00:00Z</h3>
 <p class="proof">Settlement print: <b>$46936.67</b> ± 33.1700
 at publish_time 2026-12-08T18:00:24Z (+24s after expiry) · source <code>pyth-onchain 4cSM2e6rvbGQUFiJbqytoVMi5GgghSMr8LwVrT9VPSPo</code></p>
