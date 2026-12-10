@@ -8,27 +8,31 @@ td,th{padding:4px 8px;border-bottom:1px solid #e3e3e3;text-align:left;font-varia
 <p><a href="app/"><b>Open markets &amp; trade panel (beta) →</b></a> · <a href="app/#try"><b>Try it on devnet in 60 seconds</b></a> (burner wallet + faucet, play money) · <a href="#honest-traction">ours vs outside traction</a></p>
 <p>Short-dated binary strike markets ("Will SOL be above $K at T?") on the Predict pm-AMM, seeded at a fair digital-option price from the
 live Pyth mark and realised vol, and <b>resolved by a keeper from the Pyth oracle</b>. Every resolution below carries its oracle proof and devnet transactions.</p>
-<p><small>Rule: YES iff the first Pyth PriceUpdateV2 print with publish_time &gt;= expiry is strictly above the strike. Program <code>GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y</code>. Log generated 2026-12-10T03:46:16Z · schema <code>strikebook.resolution-log/v1</code> ·
+<p><small>Rule: YES iff the first Pyth PriceUpdateV2 print with publish_time &gt;= expiry is strictly above the strike. Program <code>GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y</code>. Log generated 2026-12-10T04:50:45Z · schema <code>strikebook.resolution-log/v1</code> ·
 <a href="resolution-log.json">raw JSON</a></small></p>
 <div class="kpi"><div><b>259</b>markets resolved</div><div><b>140</b>ladders</div><div><b>79 / 180</b>YES / NO</div>
 <div><b>0.204</b>Brier (seed fair)<br><small>coin flip = 0.250</small></div><div><b>4</b>open markets</div></div>
 <h2 id="honest-traction">Honest traction: our wallets vs outside wallets</h2>
-<p><small>Every finalized devnet transaction on every StrikeBook market account, scanned on-chain (<code>npm run traction</code>, last scan 2026-12-10T03:46:15Z).
+<p><small>Every finalized devnet transaction on every StrikeBook market account, scanned on-chain (<code>npm run traction</code>, last scan 2026-12-10T04:50:45Z).
 Our own keeper, trader bot and E2E test burners are listed in <a href="https://github.com/LMH-Solutions/strikebook/blob/main/data/team-wallets.json">team-wallets.json</a> and are <b>never</b> counted as outside activity.</small></p>
 <div class="kpi"><div><b>266</b>markets created</div><div><b>258</b>resolved</div><div><b>2</b>outside trades</div>
 <div><b>4.00</b>outside volume (mUSDC)</div><div><b>1</b>outside wallets</div><div><b>0.0%</b>outside share of volume</div></div>
 <table><tr><th>Wallet group</th><th>Trades</th><th>Buys</th><th>Sells</th><th>Volume (mUSDC)</th><th>Claims</th><th>Wallets</th></tr>
-<tr><td>Keeper (creator / LP / resolver)</td><td>3</td><td>3</td><td>0</td><td>108.90</td><td>524</td><td>1</td></tr><tr><td>Trader bot (ours)</td><td>1103</td><td>943</td><td>160</td><td>11264.64</td><td>200</td><td>1</td></tr><tr><td>Team E2E test burners (ours)</td><td>12</td><td>7</td><td>5</td><td>94.90</td><td>1</td><td>5</td></tr><tr><td><b>Ours, total</b></td><td>1118</td><td>953</td><td>165</td><td>11468.44</td><td>725</td><td>7</td></tr><tr><td><b>Outside wallets</b></td><td>2</td><td>2</td><td>0</td><td>4.00</td><td>0</td><td>1</td></tr></table>
+<tr><td>Keeper (creator / LP / resolver)</td><td>3</td><td>3</td><td>0</td><td>108.90</td><td>524</td><td>1</td></tr><tr><td>Trader bot (ours)</td><td>1105</td><td>945</td><td>160</td><td>11304.64</td><td>200</td><td>1</td></tr><tr><td>Team E2E test burners (ours)</td><td>12</td><td>7</td><td>5</td><td>94.90</td><td>1</td><td>5</td></tr><tr><td><b>Ours, total</b></td><td>1120</td><td>955</td><td>165</td><td>11508.44</td><td>725</td><td>7</td></tr><tr><td><b>Outside wallets</b></td><td>2</td><td>2</td><td>0</td><td>4.00</td><td>0</td><td>1</td></tr></table>
 <p><small>Want to be an outside tester? <a href="app/#try">Try StrikeBook on devnet in 60 seconds</a> (play money, no install).</small></p>
 <h2>Our trader bot: edge re-centering trader (our wallet, not organic volume)</h2>
 <p><small>A separate devnet trader wallet prices every open rung with the same model (P(YES) = Φ(d2) from the live Pyth spot and 7-day realised vol)
 and buys the cheap side when the pm-AMM price is more than fee + 3 pts away, moving the price back toward the model. When the model flips against
 inventory it already holds (the AMM bid, net of fee, beats the model's hold value), it sells part of that inventory back to the pool (exact-quote sized). It pays the real 2% swap fee
 (half to the market creator/LP, half to the protocol).</small></p>
-<div class="kpi"><div><b>1087</b>trades</div><div><b>11124.16</b>volume (mUSDC)</div><div><b>223.075</b>swap fees (mUSDC)</div>
-<div><b>111.537</b>fees to LP</div><div><b>205</b>markets traded</div>
+<div class="kpi"><div><b>1089</b>trades</div><div><b>11164.16</b>volume (mUSDC)</div><div><b>223.875</b>swap fees (mUSDC)</div>
+<div><b>111.937</b>fees to LP</div><div><b>205</b>markets traded</div>
 <div><b>7.9 pts</b>mean mispricing closed / trade</div></div>
-<table><tr><th>Time (UTC)</th><th>Market</th><th>Side</th><th>mUSDC</th><th>Model YES</th><th>AMM YES before → after</th><th>Fee</th><th>Outcome</th><th>Tx</th></tr><tr><td>2026-12-10T03:45:52Z</td><td>BTC&gt;50800@1796882400</td><td class="no">BUY NO</td>
+<table><tr><th>Time (UTC)</th><th>Market</th><th>Side</th><th>mUSDC</th><th>Model YES</th><th>AMM YES before → after</th><th>Fee</th><th>Outcome</th><th>Tx</th></tr><tr><td>2026-12-10T04:50:26Z</td><td>BTC&gt;50800@1796882400</td><td class="no">BUY NO</td>
+<td>20.00</td><td>0.3%</td><td>33.4% → 24.9%</td><td>0.4000</td>
+<td>open</td><td><a href="https://solscan.io/tx/6YvB8xFtGZwTuSwmGVfepaaF7qQSbv72QVBSteST7A9U4rzG4mJWbtUBkpZpW5b3Gjvm8cEaw4YJELNZ7Whfkug?cluster=devnet">6YvB8xFt…</a></td></tr><tr><td>2026-12-10T04:50:24Z</td><td>BTC&gt;51900@1796882400</td><td class="no">BUY NO</td>
+<td>20.00</td><td>0.0%</td><td>9.7% → 4.6%</td><td>0.4000</td>
+<td>open</td><td><a href="https://solscan.io/tx/3Ugmd65TyBpEEyq5W58NaFs5BDcS5gHLr5ZYiUBRoyu8t9vheP1bj9dtDmDydRHVGufvTcJkw2CBhoNxGZfqrE6g?cluster=devnet">3Ugmd65T…</a></td></tr><tr><td>2026-12-10T03:45:52Z</td><td>BTC&gt;50800@1796882400</td><td class="no">BUY NO</td>
 <td>20.00</td><td>2.9%</td><td>40.9% → 33.4%</td><td>0.4000</td>
 <td>open</td><td><a href="https://solscan.io/tx/5CiEuAJBiXbaTLqzrPTcwZ7gDoEuVX7AJRPZM5Rxm6p9kkmcKYpDvn3YxDGf9sHXptP9ndoxbxiQd8wzd59drFKU?cluster=devnet">5CiEuAJB…</a></td></tr><tr><td>2026-12-10T03:45:51Z</td><td>BTC&gt;51900@1796882400</td><td class="no">BUY NO</td>
 <td>20.00</td><td>0.2%</td><td>15.9% → 9.7%</td><td>0.4000</td>
@@ -74,11 +78,7 @@ inventory it already holds (the AMM bid, net of fee, beats the model's hold valu
 <td>6.96</td><td>13.4%</td><td>19.0% → 15.9%</td><td>0.1391</td>
 <td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/w6VGQFVMUk3K5gie7aieUH9ivcyUQ88kgKt3wZPqou6yBZp5x9JidMaa5peTvNcFHHzUQotXWKvtZ1iws8oh8Jx?cluster=devnet">w6VGQFVM…</a></td></tr><tr><td>2026-12-09T22:09:57Z</td><td>BTC&gt;51900@1796860800</td><td class="no">BUY NO</td>
 <td>6.21</td><td>11.7%</td><td>16.8% → 14.2%</td><td>0.1242</td>
-<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/5DADKTxio33BuHMc2iu8tZi2RnWmMghKQozZMochBmgpA33n4P3WzfcFDfe8ya4f6EoxdBYA6e1pBFdCB9skYxa3?cluster=devnet">5DADKTxi…</a></td></tr><tr><td>2026-12-09T21:45:55Z</td><td>SOL&gt;63.2@1796860800</td><td class="no">SELL NO</td>
-<td>12.17</td><td>18.6%</td><td>14.1% → 19.0%</td><td>0.2483</td>
-<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/2mMRHHhKPFMD1xz7VTqtXbBqKPEgdX7KmsBTnYTminzaFzmwViLW58roL2RcnmBXknawYK22VkNBsFWvYybiXhQj?cluster=devnet">2mMRHHhK…</a></td></tr><tr><td>2026-12-09T21:45:52Z</td><td>SOL&gt;61.8@1796860800</td><td class="yes">BUY YES</td>
-<td>8.97</td><td>59.8%</td><td>53.0% → 57.3%</td><td>0.1795</td>
-<td><span class="yes">YES</span></td><td><a href="https://solscan.io/tx/52EWwyjbDUaLVMk1djm4fgnXgvUfwuPpbjrW8HTKQRRGx4bznHdQQG2iRWrkf2VbEaAAJqZqJ1r1TmVqCZCy2dJH?cluster=devnet">52EWwyjb…</a></td></tr></table>
+<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/5DADKTxio33BuHMc2iu8tZi2RnWmMghKQozZMochBmgpA33n4P3WzfcFDfe8ya4f6EoxdBYA6e1pBFdCB9skYxa3?cluster=devnet">5DADKTxi…</a></td></tr></table>
 <h2>Ladders</h2><section><h3>BTC · expiry 2026-12-10T00:00:00Z</h3>
 <p class="proof">Settlement print: <b>$50419.86</b> ± –
 at publish_time 2026-12-10T00:01:00Z (+60s after expiry) · source <code>coinbase-1m-fallback</code></p>
