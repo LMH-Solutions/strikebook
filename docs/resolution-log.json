@@ -1,19 +1,19 @@
 {
   "schema": "strikebook.resolution-log/v1",
-  "generatedAt": 1796861940,
+  "generatedAt": 1796862678,
   "cluster": "devnet",
   "program": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "app": "https://pm-amm-devnet.vercel.app",
   "rule": "YES iff the first Pyth PriceUpdateV2 print with publish_time >= expiry is strictly above the strike",
   "stats": {
     "created": 266,
-    "resolved": 258,
+    "resolved": 259,
     "yes": 79,
-    "no": 179,
+    "no": 180,
     "ladders": 140,
     "assets": {
       "BTC": {
-        "resolved": 124,
+        "resolved": 125,
         "yes": 40
       },
       "SOL": {
@@ -22,10 +22,10 @@
       }
     },
     "oracleSources": {
-      "coinbase-1m-fallback": 213,
+      "coinbase-1m-fallback": 214,
       "pyth-onchain": 45
     },
-    "brier": 0.2042,
+    "brier": 0.2043,
     "brierCoinFlip": 0.25,
     "calibration": [
       {
@@ -51,9 +51,9 @@
           0.4,
           0.6
         ],
-        "n": 137,
-        "meanFair": 0.5,
-        "yesRate": 0.4088
+        "n": 138,
+        "meanFair": 0.4999,
+        "yesRate": 0.4058
       },
       {
         "range": [
@@ -74,7 +74,7 @@
         "yesRate": null
       }
     ],
-    "openMarkets": 5,
+    "openMarkets": 4,
     "expiredUnlogged": 4,
     "traction": {
       "trades": 1076,
@@ -98,7 +98,8 @@
       "settlePrice": 50419.86,
       "settleSource": "coinbase-1m-fallback",
       "rungs": [
-        "Ej6fsxzNV4L88PFoA8P2qoXz9WVHbDevZKPpPZTMgSkR"
+        "Ej6fsxzNV4L88PFoA8P2qoXz9WVHbDevZKPpPZTMgSkR",
+        "3HQzDf4v1zEXAUpaN1pYecMqA6RME32Ys2ugQHmz7wJJ"
       ]
     },
     {
@@ -1509,6 +1510,44 @@
       ],
       "url": "https://pm-amm-devnet.vercel.app/market/54943601013893",
       "brier": 0.062801
+    },
+    {
+      "market": "3HQzDf4v1zEXAUpaN1pYecMqA6RME32Ys2ugQHmz7wJJ",
+      "marketId": 206600049882534,
+      "name": "BTC>50800@1796860800",
+      "asset": "BTC",
+      "strike": 50800,
+      "endTs": 1796860800,
+      "seed": {
+        "fairYes": 0.496865618126687,
+        "initialPriceBps": 4969,
+        "spot": 50813.51864571,
+        "sigmaAnnual": 1.2336626986496502,
+        "createdAt": 1796839284,
+        "createTx": "2z38iJ2wnhpwWQXG8NT7Dv4WNDFneo8XMmB6bHT7BBDUyBctgE5seQA5ciS23AWQAtJsyTF5BYhaGWumghvjBrV4"
+      },
+      "side": "no",
+      "oracle": {
+        "price": 50397.25,
+        "conf": null,
+        "publishTime": 1796860860,
+        "source": "coinbase-1m-fallback",
+        "lagSecs": 60
+      },
+      "resolveTx": "4C3QRWB9GUMD8fti5tWrWkqgv13nYqB2sG9n6uXK1kT6ZN5judd3ibaUS7vZCAsaRTvRkEJP9SVFQ9T6BZUkwNgz",
+      "resolvedAt": 1796862642,
+      "claims": [
+        {
+          "kind": "claimLpResiduals",
+          "tx": "4ksW61N4gqPci7SRiJTHtwwbX7EhtikHst1RmPXoi6ntBabp1JjG7CGzEDBjtH39vJVnCFV1YYVQNKqLVuZwSwrJ"
+        },
+        {
+          "kind": "claimWinnings",
+          "tx": "5Ppxa1nhAwV6B1fPj2u3VEFzz8K7iz19VRwPciTsgco1PRHSFSsTWtGJNJh8G3wEh79ZF4TfkwimbJDU9YMLik67"
+        }
+      ],
+      "url": "https://pm-amm-devnet.vercel.app/market/206600049882534",
+      "brier": 0.246875
     },
     {
       "market": "Fe4idropSJ2oZaQGv5GLno8yceyKgsum71xdk8qZ65iM",
@@ -11325,30 +11364,6 @@
         "sigmaAnnual": 1.2257086290702752
       },
       "url": "https://pm-amm-devnet.vercel.app/market/281205027516068"
-    },
-    {
-      "market": "3HQzDf4v1zEXAUpaN1pYecMqA6RME32Ys2ugQHmz7wJJ",
-      "marketId": 206600049882534,
-      "name": "BTC>50800@1796860800",
-      "asset": "BTC",
-      "strike": 50800,
-      "endTs": 1796860800,
-      "seed": {
-        "fairYes": 0.496865618126687,
-        "spot": 50813.51864571,
-        "sigmaAnnual": 1.2336626986496502,
-        "createdAt": 1796839284,
-        "createTx": "2z38iJ2wnhpwWQXG8NT7Dv4WNDFneo8XMmB6bHT7BBDUyBctgE5seQA5ciS23AWQAtJsyTF5BYhaGWumghvjBrV4",
-        "depositUsdc": 100
-      },
-      "amm": {
-        "yes": 0.4969,
-        "at": 1796839284,
-        "trades": 0,
-        "spot": 50813.51864571,
-        "sigmaAnnual": 1.2336626986496502
-      },
-      "url": "https://pm-amm-devnet.vercel.app/market/206600049882534"
     }
   ],
   "trades": [
