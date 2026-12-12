@@ -1,6 +1,6 @@
 {
   "schema": "strikebook.resolution-log/v1",
-  "generatedAt": 1797041698,
+  "generatedAt": 1797047143,
   "cluster": "devnet",
   "program": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "app": "https://pm-amm-devnet.vercel.app",
@@ -77,18 +77,18 @@
     "openMarkets": 4,
     "expiredUnlogged": 4,
     "traction": {
-      "trades": 1190,
-      "volumeUsdc": 12503.200176,
-      "feesUsdc": 250.791152,
-      "lpFeesUsdc": 125.395576,
-      "markets": 219,
-      "yes": 437,
-      "no": 753,
-      "sells": 189,
+      "trades": 1192,
+      "volumeUsdc": 12525.819203,
+      "feesUsdc": 251.245766,
+      "lpFeesUsdc": 125.622883,
+      "markets": 220,
+      "yes": 438,
+      "no": 754,
+      "sells": 190,
       "meanGapClosed": 0.0766,
-      "expectedEdgeUsdc": 2473.937464,
+      "expectedEdgeUsdc": 2475.950174,
       "firstAt": 1793628172,
-      "lastAt": 1797041674
+      "lastAt": 1797047118
     }
   },
   "ladders": [
@@ -12341,11 +12341,11 @@
         "depositUsdc": 100
       },
       "amm": {
-        "yes": 0.5039,
-        "at": 1797037641,
-        "trades": 0,
-        "spot": 47322.15150332,
-        "sigmaAnnual": 0.9500672459346972
+        "yes": 0.577206,
+        "at": 1797047118,
+        "trades": 1,
+        "spot": 47491.88900557,
+        "sigmaAnnual": 0.948303
       },
       "url": "https://pm-amm-devnet.vercel.app/market/148766734743934"
     },
@@ -12389,16 +12389,52 @@
         "depositUsdc": 100
       },
       "amm": {
-        "yes": 0.469782,
-        "at": 1797041674,
-        "trades": 1,
-        "spot": 57.4585406,
-        "sigmaAnnual": 0.917806
+        "yes": 0.495909,
+        "at": 1797047114,
+        "trades": 2,
+        "spot": 57.67862933,
+        "sigmaAnnual": 0.913758
       },
       "url": "https://pm-amm-devnet.vercel.app/market/212501221218453"
     }
   ],
   "trades": [
+    {
+      "at": 1797047118,
+      "market": "FQApsuNXTDJebnLnKptsEJV2W9B6vj1Eo4AEGbPkJLET",
+      "name": "BTC>47300@1797055200",
+      "asset": "BTC",
+      "action": "buy",
+      "side": "yes",
+      "amountUsdc": 17.145,
+      "tokensOut": 31.076653,
+      "feeUsdc": 0.3429,
+      "pModel": 0.602201,
+      "ammBefore": 0.5039,
+      "ammAfter": 0.577206,
+      "spot": 47491.88900557,
+      "sigmaAnnual": 0.948303,
+      "tx": "2Xz1XsgsuhAFE3ADuXAiaPsRgaYGb11di1AdwXzssSfEhSTk3Jqq7cZiDvsRwK8gsJybCLBPXgShcbkTCHPhUcYc",
+      "outcome": null
+    },
+    {
+      "at": 1797047114,
+      "market": "Buknet3qd298Wpfo6P8dCnsauZyzwdwvP2pykmCEt4Jo",
+      "name": "SOL>57.6@1797055200",
+      "asset": "SOL",
+      "action": "sell",
+      "side": "no",
+      "amountUsdc": 5.474027,
+      "tokensOut": 10.800763,
+      "feeUsdc": 0.111714,
+      "pModel": 0.534227,
+      "ammBefore": 0.469782,
+      "ammAfter": 0.495909,
+      "spot": 57.67862933,
+      "sigmaAnnual": 0.913758,
+      "tx": "39gLcyDfkHQyQAEwJzQoDzWaVU1y9wqBCbh5hUhb9R4ZE7qyJ9roGcBsb9EHonw49VtMhi1wRWF5HcF9MQMVBsR2",
+      "outcome": null
+    },
     {
       "at": 1797041674,
       "market": "Buknet3qd298Wpfo6P8dCnsauZyzwdwvP2pykmCEt4Jo",
