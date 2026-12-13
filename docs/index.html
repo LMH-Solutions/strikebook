@@ -8,17 +8,17 @@ td,th{padding:4px 8px;border-bottom:1px solid #e3e3e3;text-align:left;font-varia
 <p><a href="app/"><b>Open markets &amp; trade panel (beta) →</b></a> · <a href="app/#try"><b>Try it on devnet in 60 seconds</b></a> (burner wallet + faucet, play money) · <a href="#honest-traction">ours vs outside traction</a></p>
 <p>Short-dated binary strike markets ("Will SOL be above $K at T?") on the Predict pm-AMM, seeded at a fair digital-option price from the
 live Pyth mark and realised vol, and <b>resolved by a keeper from the Pyth oracle</b>. Every resolution below carries its oracle proof and devnet transactions.</p>
-<p><small>Rule: YES iff the first Pyth PriceUpdateV2 print with publish_time &gt;= expiry is strictly above the strike. Program <code>GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y</code>. Log generated 2026-12-13T17:46:16Z · schema <code>strikebook.resolution-log/v1</code> ·
+<p><small>Rule: YES iff the first Pyth PriceUpdateV2 print with publish_time &gt;= expiry is strictly above the strike. Program <code>GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y</code>. Log generated 2026-12-13T18:16:22Z · schema <code>strikebook.resolution-log/v1</code> ·
 <a href="resolution-log.json">raw JSON</a></small></p>
-<div class="kpi"><div><b>299</b>markets resolved</div><div><b>160</b>ladders</div><div><b>90 / 209</b>YES / NO</div>
-<div><b>0.201</b>Brier (seed fair)<br><small>coin flip = 0.250</small></div><div><b>4</b>open markets</div></div>
+<div class="kpi"><div><b>303</b>markets resolved</div><div><b>162</b>ladders</div><div><b>92 / 211</b>YES / NO</div>
+<div><b>0.200</b>Brier (seed fair)<br><small>coin flip = 0.250</small></div><div><b>4</b>open markets</div></div>
 <h2 id="honest-traction">Honest traction: our wallets vs outside wallets</h2>
-<p><small>Every finalized devnet transaction on every StrikeBook market account, scanned on-chain (<code>npm run traction</code>, last scan 2026-12-13T17:46:16Z).
+<p><small>Every finalized devnet transaction on every StrikeBook market account, scanned on-chain (<code>npm run traction</code>, last scan 2026-12-13T18:16:22Z).
 Our own keeper, trader bot and E2E test burners are listed in <a href="https://github.com/LMH-Solutions/strikebook/blob/main/data/team-wallets.json">team-wallets.json</a> and are <b>never</b> counted as outside activity.</small></p>
-<div class="kpi"><div><b>306</b>markets created</div><div><b>298</b>resolved</div><div><b>2</b>outside trades</div>
+<div class="kpi"><div><b>310</b>markets created</div><div><b>302</b>resolved</div><div><b>2</b>outside trades</div>
 <div><b>4.00</b>outside volume (mUSDC)</div><div><b>1</b>outside wallets</div><div><b>0.0%</b>outside share of volume</div></div>
 <table><tr><th>Wallet group</th><th>Trades</th><th>Buys</th><th>Sells</th><th>Volume (mUSDC)</th><th>Claims</th><th>Wallets</th></tr>
-<tr><td>Keeper (creator / LP / resolver)</td><td>3</td><td>3</td><td>0</td><td>108.90</td><td>604</td><td>1</td></tr><tr><td>Trader bot (ours)</td><td>1295</td><td>1079</td><td>216</td><td>13733.49</td><td>231</td><td>1</td></tr><tr><td>Team E2E test burners (ours)</td><td>12</td><td>7</td><td>5</td><td>94.90</td><td>1</td><td>5</td></tr><tr><td><b>Ours, total</b></td><td>1310</td><td>1089</td><td>221</td><td>13937.29</td><td>836</td><td>7</td></tr><tr><td><b>Outside wallets</b></td><td>2</td><td>2</td><td>0</td><td>4.00</td><td>0</td><td>1</td></tr></table>
+<tr><td>Keeper (creator / LP / resolver)</td><td>3</td><td>3</td><td>0</td><td>108.90</td><td>612</td><td>1</td></tr><tr><td>Trader bot (ours)</td><td>1295</td><td>1079</td><td>216</td><td>13733.49</td><td>235</td><td>1</td></tr><tr><td>Team E2E test burners (ours)</td><td>12</td><td>7</td><td>5</td><td>94.90</td><td>1</td><td>5</td></tr><tr><td><b>Ours, total</b></td><td>1310</td><td>1089</td><td>221</td><td>13937.29</td><td>848</td><td>7</td></tr><tr><td><b>Outside wallets</b></td><td>2</td><td>2</td><td>0</td><td>4.00</td><td>0</td><td>1</td></tr></table>
 <p><small>Want to be an outside tester? <a href="app/#try">Try StrikeBook on devnet in 60 seconds</a> (play money, no install).</small></p>
 <h2>Our trader bot: edge re-centering trader (our wallet, not organic volume)</h2>
 <p><small>A separate devnet trader wallet prices every open rung with the same model (P(YES) = Φ(d2) from the live Pyth spot and 7-day realised vol)
@@ -30,56 +30,72 @@ inventory it already holds (the AMM bid, net of fee, beats the model's hold valu
 <div><b>7.6 pts</b>mean mispricing closed / trade</div></div>
 <table><tr><th>Time (UTC)</th><th>Market</th><th>Side</th><th>mUSDC</th><th>Model YES</th><th>AMM YES before → after</th><th>Fee</th><th>Outcome</th><th>Tx</th></tr><tr><td>2026-12-13T17:45:56Z</td><td>SOL&gt;57.9@1797184800</td><td class="no">BUY NO</td>
 <td>3.94</td><td>6.8%</td><td>12.4% → 9.3%</td><td>0.0789</td>
-<td>open</td><td><a href="https://solscan.io/tx/4qga9G5GtkiDu6BSKCdZN5fmVhbfoRnydUS35zUXie4jowFbPCMLa1nnVKpt4NRwmA8QqokKkmJqQRWAomo4bNyk?cluster=devnet">4qga9G5G…</a></td></tr><tr><td>2026-12-13T17:45:54Z</td><td>BTC&gt;47600@1797184800</td><td class="yes">BUY YES</td>
+<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/4qga9G5GtkiDu6BSKCdZN5fmVhbfoRnydUS35zUXie4jowFbPCMLa1nnVKpt4NRwmA8QqokKkmJqQRWAomo4bNyk?cluster=devnet">4qga9G5G…</a></td></tr><tr><td>2026-12-13T17:45:54Z</td><td>BTC&gt;47600@1797184800</td><td class="yes">BUY YES</td>
 <td>17.47</td><td>95.1%</td><td>66.6% → 81.2%</td><td>0.3494</td>
-<td>open</td><td><a href="https://solscan.io/tx/31CtTiYGz9qnZG7sHQcDraxDCtra5PPHYpof85ojSbNFC7pawme29jHFPNt8YKtgK4M2R4a2ChBYQeuTZNLd3fJa?cluster=devnet">31CtTiYG…</a></td></tr><tr><td>2026-12-13T17:30:59Z</td><td>SOL&gt;57.9@1797184800</td><td class="no">BUY NO</td>
+<td><span class="yes">YES</span></td><td><a href="https://solscan.io/tx/31CtTiYGz9qnZG7sHQcDraxDCtra5PPHYpof85ojSbNFC7pawme29jHFPNt8YKtgK4M2R4a2ChBYQeuTZNLd3fJa?cluster=devnet">31CtTiYG…</a></td></tr><tr><td>2026-12-13T17:30:59Z</td><td>SOL&gt;57.9@1797184800</td><td class="no">BUY NO</td>
 <td>5.14</td><td>9.9%</td><td>15.9% → 12.4%</td><td>0.1029</td>
-<td>open</td><td><a href="https://solscan.io/tx/3ib3pCZ5J88uURi5BxT1dbE1eKHe5sNkoMw3nQyKv3g7RtYx58sN99MmJEQ8DzaY9MQLpxVnd7FCLJW91DjL1hgb?cluster=devnet">3ib3pCZ5…</a></td></tr><tr><td>2026-12-13T17:30:57Z</td><td>BTC&gt;47600@1797184800</td><td class="yes">BUY YES</td>
+<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/3ib3pCZ5J88uURi5BxT1dbE1eKHe5sNkoMw3nQyKv3g7RtYx58sN99MmJEQ8DzaY9MQLpxVnd7FCLJW91DjL1hgb?cluster=devnet">3ib3pCZ5…</a></td></tr><tr><td>2026-12-13T17:30:57Z</td><td>BTC&gt;47600@1797184800</td><td class="yes">BUY YES</td>
 <td>20.00</td><td>78.1%</td><td>48.4% → 66.6%</td><td>0.4000</td>
-<td>open</td><td><a href="https://solscan.io/tx/25rpJv6SJ81BDd5ABMUQaZDYgY8efPLL2pvAqCQ67eoPcmubf8niDkcrSMD1QHT1cF66VSxUzyjXkxLeU6ADxn5P?cluster=devnet">25rpJv6S…</a></td></tr><tr><td>2026-12-13T17:30:55Z</td><td>SOL&gt;57.3@1797184800</td><td class="yes">BUY YES</td>
+<td><span class="yes">YES</span></td><td><a href="https://solscan.io/tx/25rpJv6SJ81BDd5ABMUQaZDYgY8efPLL2pvAqCQ67eoPcmubf8niDkcrSMD1QHT1cF66VSxUzyjXkxLeU6ADxn5P?cluster=devnet">25rpJv6S…</a></td></tr><tr><td>2026-12-13T17:30:55Z</td><td>SOL&gt;57.3@1797184800</td><td class="yes">BUY YES</td>
 <td>9.20</td><td>79.6%</td><td>67.9% → 74.0%</td><td>0.1840</td>
-<td>open</td><td><a href="https://solscan.io/tx/MHkfc2AmPr7miJzamMMsX7UP81B3DgnthDpm2MfrW9CVViEyYsgdyCThu5bTe5kSgvxwvSn8JjKUxFmVFEumRyr?cluster=devnet">MHkfc2Am…</a></td></tr><tr><td>2026-12-13T17:17:00Z</td><td>BTC&gt;48200@1797184800</td><td class="no">BUY NO</td>
+<td><span class="yes">YES</span></td><td><a href="https://solscan.io/tx/MHkfc2AmPr7miJzamMMsX7UP81B3DgnthDpm2MfrW9CVViEyYsgdyCThu5bTe5kSgvxwvSn8JjKUxFmVFEumRyr?cluster=devnet">MHkfc2Am…</a></td></tr><tr><td>2026-12-13T17:17:00Z</td><td>BTC&gt;48200@1797184800</td><td class="no">BUY NO</td>
 <td>10.54</td><td>2.7%</td><td>8.6% → 5.2%</td><td>0.2108</td>
-<td>open</td><td><a href="https://solscan.io/tx/32sePqq9yeKECZLRQYr7FGQgaBe7ufZejd168tPatCR3827LNgrq51FSJEqiHvn6k5HnTMmThkrmzPM1DQSuiTBE?cluster=devnet">32sePqq9…</a></td></tr><tr><td>2026-12-13T17:16:55Z</td><td>SOL&gt;57.3@1797184800</td><td class="yes">BUY YES</td>
+<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/32sePqq9yeKECZLRQYr7FGQgaBe7ufZejd168tPatCR3827LNgrq51FSJEqiHvn6k5HnTMmThkrmzPM1DQSuiTBE?cluster=devnet">32sePqq9…</a></td></tr><tr><td>2026-12-13T17:16:55Z</td><td>SOL&gt;57.3@1797184800</td><td class="yes">BUY YES</td>
 <td>12.48</td><td>70.4%</td><td>59.7% → 67.9%</td><td>0.2497</td>
-<td>open</td><td><a href="https://solscan.io/tx/3B38G2JW5EtRSCo7f2woZHsXATdrifD1Bbm1xvDoKhnehoNGXizZY79FVjXCCyTkJNHsH5RKiYZfxJfBmhgwSSNL?cluster=devnet">3B38G2JW…</a></td></tr><tr><td>2026-12-13T16:46:03Z</td><td>BTC&gt;48200@1797184800</td><td class="no">BUY NO</td>
+<td><span class="yes">YES</span></td><td><a href="https://solscan.io/tx/3B38G2JW5EtRSCo7f2woZHsXATdrifD1Bbm1xvDoKhnehoNGXizZY79FVjXCCyTkJNHsH5RKiYZfxJfBmhgwSSNL?cluster=devnet">3B38G2JW…</a></td></tr><tr><td>2026-12-13T16:46:03Z</td><td>BTC&gt;48200@1797184800</td><td class="no">BUY NO</td>
 <td>20.00</td><td>5.4%</td><td>16.8% → 8.6%</td><td>0.4000</td>
-<td>open</td><td><a href="https://solscan.io/tx/2xWAmJVvA3duo98xmh1eKofxFyMkt1uY95J5t4Lmu3kmU5GqBRzMRyXbwJuR5hb6kyvZsZd9fHJMWDF49XjtEnSD?cluster=devnet">2xWAmJVv…</a></td></tr><tr><td>2026-12-13T16:46:01Z</td><td>SOL&gt;57.9@1797184800</td><td class="no">BUY NO</td>
+<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/2xWAmJVvA3duo98xmh1eKofxFyMkt1uY95J5t4Lmu3kmU5GqBRzMRyXbwJuR5hb6kyvZsZd9fHJMWDF49XjtEnSD?cluster=devnet">2xWAmJVv…</a></td></tr><tr><td>2026-12-13T16:46:01Z</td><td>SOL&gt;57.9@1797184800</td><td class="no">BUY NO</td>
 <td>10.25</td><td>13.4%</td><td>21.5% → 15.9%</td><td>0.2050</td>
-<td>open</td><td><a href="https://solscan.io/tx/6ExPdwaZC6gUupZTnBxNtiRLXt9cZWag7oxZgJTFMa5vLfXKLqnUyGeVxpX38uvtRFMFwn574KXLQe175AwHvPL?cluster=devnet">6ExPdwaZ…</a></td></tr><tr><td>2026-12-13T16:45:59Z</td><td>BTC&gt;47600@1797184800</td><td class="yes">SELL YES</td>
+<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/6ExPdwaZC6gUupZTnBxNtiRLXt9cZWag7oxZgJTFMa5vLfXKLqnUyGeVxpX38uvtRFMFwn574KXLQe175AwHvPL?cluster=devnet">6ExPdwaZ…</a></td></tr><tr><td>2026-12-13T16:45:59Z</td><td>BTC&gt;47600@1797184800</td><td class="yes">SELL YES</td>
 <td>18.25</td><td>46.7%</td><td>60.1% → 48.4%</td><td>0.3724</td>
-<td>open</td><td><a href="https://solscan.io/tx/33CcXnkxQDCtxMNkWn4U1pTzJ8kdivF86AtSwEs6gAr6ezsQbDpnd8cuXEihSs6Tt4GVM8BYUcG1DDGRbSpi2Jde?cluster=devnet">33CcXnkx…</a></td></tr><tr><td>2026-12-13T16:30:49Z</td><td>BTC&gt;48200@1797184800</td><td class="no">BUY NO</td>
+<td><span class="yes">YES</span></td><td><a href="https://solscan.io/tx/33CcXnkxQDCtxMNkWn4U1pTzJ8kdivF86AtSwEs6gAr6ezsQbDpnd8cuXEihSs6Tt4GVM8BYUcG1DDGRbSpi2Jde?cluster=devnet">33CcXnkx…</a></td></tr><tr><td>2026-12-13T16:30:49Z</td><td>BTC&gt;48200@1797184800</td><td class="no">BUY NO</td>
 <td>14.08</td><td>14.3%</td><td>24.9% → 16.8%</td><td>0.2817</td>
-<td>open</td><td><a href="https://solscan.io/tx/5QB33R55QEPdT7j1XCrAntJivpMrkMFV2rgArFU1XVh7heLQUs1SCpSqkzBeXnXhr76PcBkZjntsd8FSgZdgkQjT?cluster=devnet">5QB33R55…</a></td></tr><tr><td>2026-12-13T16:30:48Z</td><td>SOL&gt;57.9@1797184800</td><td class="no">BUY NO</td>
+<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/5QB33R55QEPdT7j1XCrAntJivpMrkMFV2rgArFU1XVh7heLQUs1SCpSqkzBeXnXhr76PcBkZjntsd8FSgZdgkQjT?cluster=devnet">5QB33R55…</a></td></tr><tr><td>2026-12-13T16:30:48Z</td><td>SOL&gt;57.9@1797184800</td><td class="no">BUY NO</td>
 <td>7.94</td><td>19.0%</td><td>26.5% → 21.5%</td><td>0.1589</td>
-<td>open</td><td><a href="https://solscan.io/tx/2QfkVeLRfDm29iCtn3DPXDApV3AUktEDfohMNi5UBHTkMhZCFga3jgjUJnf5RiapZjms51tH6umRGm56nm13sjCj?cluster=devnet">2QfkVeLR…</a></td></tr><tr><td>2026-12-13T16:30:46Z</td><td>BTC&gt;47600@1797184800</td><td class="yes">SELL YES</td>
+<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/2QfkVeLRfDm29iCtn3DPXDApV3AUktEDfohMNi5UBHTkMhZCFga3jgjUJnf5RiapZjms51tH6umRGm56nm13sjCj?cluster=devnet">2QfkVeLR…</a></td></tr><tr><td>2026-12-13T16:30:46Z</td><td>BTC&gt;47600@1797184800</td><td class="yes">SELL YES</td>
 <td>19.22</td><td>62.8%</td><td>69.0% → 60.1%</td><td>0.3923</td>
-<td>open</td><td><a href="https://solscan.io/tx/uUDHar5eeEBMU3AZ9utemk9E7f6uszsgENbmsGs12cHWkeDngFjW4Y2qZAMtQffRcWSkozoyFeVm6PVFhBY3auM?cluster=devnet">uUDHar5e…</a></td></tr><tr><td>2026-12-13T16:30:44Z</td><td>SOL&gt;57.3@1797184800</td><td class="yes">SELL YES</td>
+<td><span class="yes">YES</span></td><td><a href="https://solscan.io/tx/uUDHar5eeEBMU3AZ9utemk9E7f6uszsgENbmsGs12cHWkeDngFjW4Y2qZAMtQffRcWSkozoyFeVm6PVFhBY3auM?cluster=devnet">uUDHar5e…</a></td></tr><tr><td>2026-12-13T16:30:44Z</td><td>SOL&gt;57.3@1797184800</td><td class="yes">SELL YES</td>
 <td>21.68</td><td>63.0%</td><td>69.8% → 59.7%</td><td>0.4425</td>
-<td>open</td><td><a href="https://solscan.io/tx/MrMDQSwZZ4C9qcJ54T8q4fE6ccPFoSxvLNTqX9SnR51kgSf9yKf7hKJsMa6wHorP8GUD9k8nnLFANhPda9c6iTj?cluster=devnet">MrMDQSwZ…</a></td></tr><tr><td>2026-12-13T16:15:55Z</td><td>SOL&gt;57.9@1797184800</td><td class="yes">SELL YES</td>
+<td><span class="yes">YES</span></td><td><a href="https://solscan.io/tx/MrMDQSwZZ4C9qcJ54T8q4fE6ccPFoSxvLNTqX9SnR51kgSf9yKf7hKJsMa6wHorP8GUD9k8nnLFANhPda9c6iTj?cluster=devnet">MrMDQSwZ…</a></td></tr><tr><td>2026-12-13T16:15:55Z</td><td>SOL&gt;57.9@1797184800</td><td class="yes">SELL YES</td>
 <td>1.29</td><td>26.1%</td><td>28.7% → 26.5%</td><td>0.0264</td>
-<td>open</td><td><a href="https://solscan.io/tx/5pREwyheLYrxpDiyGivkPc6ySpVwp49jnmQaCUG6nPRf3iqeqbLcfRnoPYZjKgihp5KGaFWoHQdiovqibencCt3W?cluster=devnet">5pREwyhe…</a></td></tr><tr><td>2026-12-13T16:00:49Z</td><td>BTC&gt;48200@1797184800</td><td class="yes">SELL YES</td>
+<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/5pREwyheLYrxpDiyGivkPc6ySpVwp49jnmQaCUG6nPRf3iqeqbLcfRnoPYZjKgihp5KGaFWoHQdiovqibencCt3W?cluster=devnet">5pREwyhe…</a></td></tr><tr><td>2026-12-13T16:00:49Z</td><td>BTC&gt;48200@1797184800</td><td class="yes">SELL YES</td>
 <td>1.77</td><td>22.5%</td><td>28.1% → 24.9%</td><td>0.0362</td>
-<td>open</td><td><a href="https://solscan.io/tx/58FyJErZ8ktriqcWm7a1KLGsRrjs9t5QU5YjkycqsVoLk4w5eoV5jqddRuft8ca6DjkwwEvXcHtdaYhqu6yxtemn?cluster=devnet">58FyJErZ…</a></td></tr><tr><td>2026-12-13T16:00:47Z</td><td>SOL&gt;57.3@1797184800</td><td class="yes">BUY YES</td>
+<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/58FyJErZ8ktriqcWm7a1KLGsRrjs9t5QU5YjkycqsVoLk4w5eoV5jqddRuft8ca6DjkwwEvXcHtdaYhqu6yxtemn?cluster=devnet">58FyJErZ…</a></td></tr><tr><td>2026-12-13T16:00:47Z</td><td>SOL&gt;57.3@1797184800</td><td class="yes">BUY YES</td>
 <td>11.87</td><td>72.8%</td><td>65.5% → 69.8%</td><td>0.2375</td>
-<td>open</td><td><a href="https://solscan.io/tx/5LEkz9tRseAPn9WKnnytMGqLfES3VsaJKm4QbhyxAqp9sUWYb63KywNZt6nXZswmbTJ91FmaeHNHMGrjxZNqnsQe?cluster=devnet">5LEkz9tR…</a></td></tr><tr><td>2026-12-13T15:45:50Z</td><td>SOL&gt;57.3@1797184800</td><td class="yes">BUY YES</td>
+<td><span class="yes">YES</span></td><td><a href="https://solscan.io/tx/5LEkz9tRseAPn9WKnnytMGqLfES3VsaJKm4QbhyxAqp9sUWYb63KywNZt6nXZswmbTJ91FmaeHNHMGrjxZNqnsQe?cluster=devnet">5LEkz9tR…</a></td></tr><tr><td>2026-12-13T15:45:50Z</td><td>SOL&gt;57.3@1797184800</td><td class="yes">BUY YES</td>
 <td>20.00</td><td>69.3%</td><td>57.6% → 65.5%</td><td>0.4000</td>
-<td>open</td><td><a href="https://solscan.io/tx/4wPeB4GJu9rM5v7B7MxHWpYgMkyENe8xb1528iSLaQ4k56tMbLZLtcht9uYnHQCBPHxVAz4aNSmp9dD7fdBgF7QM?cluster=devnet">4wPeB4GJ…</a></td></tr><tr><td>2026-12-13T15:31:01Z</td><td>BTC&gt;48200@1797184800</td><td class="yes">SELL YES</td>
+<td><span class="yes">YES</span></td><td><a href="https://solscan.io/tx/4wPeB4GJu9rM5v7B7MxHWpYgMkyENe8xb1528iSLaQ4k56tMbLZLtcht9uYnHQCBPHxVAz4aNSmp9dD7fdBgF7QM?cluster=devnet">4wPeB4GJ…</a></td></tr><tr><td>2026-12-13T15:31:01Z</td><td>BTC&gt;48200@1797184800</td><td class="yes">SELL YES</td>
 <td>2.57</td><td>28.9%</td><td>32.0% → 28.1%</td><td>0.0525</td>
-<td>open</td><td><a href="https://solscan.io/tx/2SgeJYQmxuPGcy5NzX8WbCTR4h6qMpXLjmzm4s1v18f2iNHxPTAfzG2HBJ3TEMjaXrgy2zCQ2pwqD3WMu9foTjQw?cluster=devnet">2SgeJYQm…</a></td></tr><tr><td>2026-12-13T15:30:57Z</td><td>SOL&gt;57.9@1797184800</td><td class="yes">SELL YES</td>
+<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/2SgeJYQmxuPGcy5NzX8WbCTR4h6qMpXLjmzm4s1v18f2iNHxPTAfzG2HBJ3TEMjaXrgy2zCQ2pwqD3WMu9foTjQw?cluster=devnet">2SgeJYQm…</a></td></tr><tr><td>2026-12-13T15:30:57Z</td><td>SOL&gt;57.9@1797184800</td><td class="yes">SELL YES</td>
 <td>2.88</td><td>24.7%</td><td>32.8% → 28.7%</td><td>0.0588</td>
-<td>open</td><td><a href="https://solscan.io/tx/4VgkLN6v979ZWVkqgQnNtbw2yWYwoE6miCe4ikaHCa1uExnaoURwwe6JSa8EAqw9sQkpUb4TJjkb7nKgcTfM2Hoo?cluster=devnet">4VgkLN6v…</a></td></tr><tr><td>2026-12-13T15:30:54Z</td><td>SOL&gt;57.3@1797184800</td><td class="yes">SELL YES</td>
+<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/4VgkLN6v979ZWVkqgQnNtbw2yWYwoE6miCe4ikaHCa1uExnaoURwwe6JSa8EAqw9sQkpUb4TJjkb7nKgcTfM2Hoo?cluster=devnet">4VgkLN6v…</a></td></tr><tr><td>2026-12-13T15:30:54Z</td><td>SOL&gt;57.3@1797184800</td><td class="yes">SELL YES</td>
 <td>19.86</td><td>59.8%</td><td>65.4% → 57.6%</td><td>0.4054</td>
-<td>open</td><td><a href="https://solscan.io/tx/4jsWMKnTkRvh4h8gbF9uNsNxdzZtWiCXk4eatDPWd2MCc8iaWZnSBGurikWcQe7TqHn6AmgFpLLx2HykNcJcuDhM?cluster=devnet">4jsWMKnT…</a></td></tr><tr><td>2026-12-13T15:01:07Z</td><td>BTC&gt;48200@1797184800</td><td class="yes">BUY YES</td>
+<td><span class="yes">YES</span></td><td><a href="https://solscan.io/tx/4jsWMKnTkRvh4h8gbF9uNsNxdzZtWiCXk4eatDPWd2MCc8iaWZnSBGurikWcQe7TqHn6AmgFpLLx2HykNcJcuDhM?cluster=devnet">4jsWMKnT…</a></td></tr><tr><td>2026-12-13T15:01:07Z</td><td>BTC&gt;48200@1797184800</td><td class="yes">BUY YES</td>
 <td>2.76</td><td>34.5%</td><td>28.4% → 32.0%</td><td>0.0552</td>
-<td>open</td><td><a href="https://solscan.io/tx/5izq6m1bMHqu6SfarNRaLJVjUzH8sSjeNREarxtsrKxkTp1PL2EzM545L8ugXVRfGeh8rj2RiUMykhZL1tf6bqAX?cluster=devnet">5izq6m1b…</a></td></tr><tr><td>2026-12-13T15:01:04Z</td><td>SOL&gt;57.9@1797184800</td><td class="yes">BUY YES</td>
+<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/5izq6m1bMHqu6SfarNRaLJVjUzH8sSjeNREarxtsrKxkTp1PL2EzM545L8ugXVRfGeh8rj2RiUMykhZL1tf6bqAX?cluster=devnet">5izq6m1b…</a></td></tr><tr><td>2026-12-13T15:01:04Z</td><td>SOL&gt;57.9@1797184800</td><td class="yes">BUY YES</td>
 <td>4.00</td><td>35.3%</td><td>27.8% → 32.8%</td><td>0.0801</td>
-<td>open</td><td><a href="https://solscan.io/tx/31agyhjm46fjjg4Aecd5sL89tkqCsX1RF4DHPC6d6CNd2NpQj76tkNZPHUSGsLYtPjGLQjDWxUTZDyDVoYGrufBY?cluster=devnet">31agyhjm…</a></td></tr><tr><td>2026-12-13T15:01:02Z</td><td>BTC&gt;47600@1797184800</td><td class="yes">BUY YES</td>
+<td><span class="no">NO</span></td><td><a href="https://solscan.io/tx/31agyhjm46fjjg4Aecd5sL89tkqCsX1RF4DHPC6d6CNd2NpQj76tkNZPHUSGsLYtPjGLQjDWxUTZDyDVoYGrufBY?cluster=devnet">31agyhjm…</a></td></tr><tr><td>2026-12-13T15:01:02Z</td><td>BTC&gt;47600@1797184800</td><td class="yes">BUY YES</td>
 <td>10.92</td><td>72.0%</td><td>65.8% → 69.0%</td><td>0.2185</td>
-<td>open</td><td><a href="https://solscan.io/tx/3wByZEMExhrqTb9EhaCngLYpG1TnDhs21sBHE8aYRdYx7CUJJoQ8ERrkAjQfwK6CNCMQtcYda1VmEACmgWMfmuvr?cluster=devnet">3wByZEME…</a></td></tr><tr><td>2026-12-13T15:01:00Z</td><td>SOL&gt;57.3@1797184800</td><td class="yes">BUY YES</td>
+<td><span class="yes">YES</span></td><td><a href="https://solscan.io/tx/3wByZEMExhrqTb9EhaCngLYpG1TnDhs21sBHE8aYRdYx7CUJJoQ8ERrkAjQfwK6CNCMQtcYda1VmEACmgWMfmuvr?cluster=devnet">3wByZEME…</a></td></tr><tr><td>2026-12-13T15:01:00Z</td><td>SOL&gt;57.3@1797184800</td><td class="yes">BUY YES</td>
 <td>17.29</td><td>67.9%</td><td>59.5% → 65.4%</td><td>0.3458</td>
-<td>open</td><td><a href="https://solscan.io/tx/2s72sbwtgW2jbo88TKEkbRgMbo8o1HE682Lu8Tc7nxUkaGzyUdxmFH6QmwEsjX9AbY95MaMj4L2THmoB9syezBbx?cluster=devnet">2s72sbwt…</a></td></tr></table>
-<h2>Ladders</h2><section><h3>BTC · expiry 2026-12-13T06:00:00Z</h3>
+<td><span class="yes">YES</span></td><td><a href="https://solscan.io/tx/2s72sbwtgW2jbo88TKEkbRgMbo8o1HE682Lu8Tc7nxUkaGzyUdxmFH6QmwEsjX9AbY95MaMj4L2THmoB9syezBbx?cluster=devnet">2s72sbwt…</a></td></tr></table>
+<h2>Ladders</h2><section><h3>BTC · expiry 2026-12-13T18:00:00Z</h3>
+<p class="proof">Settlement print: <b>$47891.88</b> ± –
+at publish_time 2026-12-13T18:01:00Z (+60s after expiry) · source <code>coinbase-1m-fallback</code></p>
+<table><tr><th>Market</th><th>Strike</th><th>Seed fair YES</th><th>Result</th><th>Brier</th><th>Create tx</th><th>Resolve tx</th><th>Claims</th></tr><tr>
+<td><a href="https://pm-amm-devnet.vercel.app/market/125069187634747">BTC&gt;48200@1797184800</a></td><td>$48200.00</td><td>24.2%</td>
+<td class="no">NO</td><td>0.059</td><td><a href="https://solscan.io/tx/3KonT62zT7fVrcPd7Bp5MkGAnpPF1uLg3UrDAhKMRAWKYR9MqD2RH99R3yn4zqFEg5egnKtDCjaMcqXKTY2yXNGd?cluster=devnet">3KonT62z…</a></td><td><a href="https://solscan.io/tx/3gSBPTHaBq8QTbENPfP5nKHNwrkRvHjrkVP7bVoQ4mSro1HuFniFeN2PvusdePhFKMivgGhYo5pT1RuWWn2aBYCn?cluster=devnet">3gSBPTHa…</a></td><td>2</td></tr><tr>
+<td><a href="https://pm-amm-devnet.vercel.app/market/128425298473606">BTC&gt;47600@1797184800</a></td><td>$47600.00</td><td>50.4%</td>
+<td class="yes">YES</td><td>0.246</td><td><a href="https://solscan.io/tx/3CcjdMqzRikAayA2xaHqz6RcoaTZhjUBfnqr1eLiGRT2PkAncc2YvYTqEWrrLpvdGEjF1RevPJWWuGMmTQDCvdWu?cluster=devnet">3CcjdMqz…</a></td><td><a href="https://solscan.io/tx/4AdXkueneyC4ZgK53HJkMUnX4yYLuXzo3TeNDDFbSrj5LBCdxNbViK8LCZbuLmnjZDu7meYxxmTYF9EqKuq2oQ7w?cluster=devnet">4AdXkuen…</a></td><td>2</td></tr></table></section>
+<section><h3>SOL · expiry 2026-12-13T18:00:00Z</h3>
+<p class="proof">Settlement print: <b>$57.7600</b> ± –
+at publish_time 2026-12-13T18:01:00Z (+60s after expiry) · source <code>coinbase-1m-fallback</code></p>
+<table><tr><th>Market</th><th>Strike</th><th>Seed fair YES</th><th>Result</th><th>Brier</th><th>Create tx</th><th>Resolve tx</th><th>Claims</th></tr><tr>
+<td><a href="https://pm-amm-devnet.vercel.app/market/44349627547691">SOL&gt;57.9@1797184800</a></td><td>$57.9000</td><td>26.4%</td>
+<td class="no">NO</td><td>0.069</td><td><a href="https://solscan.io/tx/4rTqAk1erXt6VhC49raump6tw1YDCXLc1sQkwVK6FbqcobQu1dvcj3HG3QipskgtatefA89uvZSpfc6Ay1gSr7W4?cluster=devnet">4rTqAk1e…</a></td><td><a href="https://solscan.io/tx/3Y2bfBh33LiwjsZLfxxngARz4ytFdvugfYAViVh47kr3D5ryJXpyGNNpgvxxtko6A5SDkAShCnDGxdJMFwNVFLbH?cluster=devnet">3Y2bfBh3…</a></td><td>2</td></tr><tr>
+<td><a href="https://pm-amm-devnet.vercel.app/market/209537039158177">SOL&gt;57.3@1797184800</a></td><td>$57.3000</td><td>49.0%</td>
+<td class="yes">YES</td><td>0.260</td><td><a href="https://solscan.io/tx/425HXCkabewMEF4yRZ7B2mhoUgivoF8ac8XeKq4UnkDpUXuJHRzSBivcykrNEs1TrJDVeZ6dpx6GvKQSqr7B8Z8u?cluster=devnet">425HXCka…</a></td><td><a href="https://solscan.io/tx/pZ2fFGuLbwybSdMPURERDgCsZgS612KRzzrABPgFVAjtRQCEupuHeSqCG3oBUUJwfRJMyAzKE4fP5VS4bVMZLtM?cluster=devnet">pZ2fFGuL…</a></td><td>2</td></tr></table></section>
+<section><h3>BTC · expiry 2026-12-13T06:00:00Z</h3>
 <p class="proof">Settlement print: <b>$48433.82</b> ± –
 at publish_time 2026-12-13T06:01:00Z (+60s after expiry) · source <code>coinbase-1m-fallback</code></p>
 <table><tr><th>Market</th><th>Strike</th><th>Seed fair YES</th><th>Result</th><th>Brier</th><th>Create tx</th><th>Resolve tx</th><th>Claims</th></tr><tr>
@@ -1318,6 +1334,6 @@ at publish_time 2026-10-30T13:02:38Z (+2s after expiry) · source <code>pyth-onc
 <td><a href="https://pm-amm-devnet.vercel.app/market/213252208319062">SOL&gt;96.38@1793365356</a></td><td>$96.3800</td><td>76.3%</td>
 <td class="yes">YES</td><td>0.056</td><td><a href="https://solscan.io/tx/5nWDr2G7zjAwtwjzeMrdp3wdh8dAMMgZ5Z3VTaMPXZaMz6pyXE65hgg69fU95nJTteNPMHUhbp1QBBEAYEs4dXcC?cluster=devnet">5nWDr2G7…</a></td><td><a href="https://solscan.io/tx/34BX2n7pXBAYFx5E5wXeJSz9HSUcZV2XkxYbsneukHXeSUZKYkjMamM4dzBj4RMGznHVpKMJ2TGHEfN8YiSZK1X7?cluster=devnet">34BX2n7p…</a></td><td>2</td></tr></table></section>
 <h2>Calibration of the pricing engine</h2><p><small>Seed fair YES vs realised YES rate. Small samples are noisy; this fills in as the keeper rolls ladders.</small></p>
-<table><tr><th>Seed fair bucket</th><th>n</th><th>Mean fair</th><th>YES rate</th></tr><tr><td>20.0%–40.0%</td><td>138</td><td>25.1%</td><td>16.7%</td></tr><tr><td>40.0%–60.0%</td><td>158</td><td>50.0%</td><td>41.1%</td></tr><tr><td>60.0%–80.0%</td><td>2</td><td>73.4%</td><td>50.0%</td></tr></table>
-<p><small>Oracle sources: coinbase-1m-fallback × 246, pyth-onchain × 53. Devnet test tokens only; no real money.</small></p>
+<table><tr><th>Seed fair bucket</th><th>n</th><th>Mean fair</th><th>YES rate</th></tr><tr><td>20.0%–40.0%</td><td>140</td><td>25.1%</td><td>16.4%</td></tr><tr><td>40.0%–60.0%</td><td>160</td><td>50.0%</td><td>41.9%</td></tr><tr><td>60.0%–80.0%</td><td>2</td><td>73.4%</td><td>50.0%</td></tr></table>
+<p><small>Oracle sources: coinbase-1m-fallback × 250, pyth-onchain × 53. Devnet test tokens only; no real money.</small></p>
 </body></html>
