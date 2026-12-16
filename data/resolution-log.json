@@ -1,6 +1,6 @@
 {
   "schema": "strikebook.resolution-log/v1",
-  "generatedAt": 1797385568,
+  "generatedAt": 1797387233,
   "cluster": "devnet",
   "program": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "app": "https://pm-amm-devnet.vercel.app",
@@ -77,18 +77,18 @@
     "openMarkets": 4,
     "expiredUnlogged": 4,
     "traction": {
-      "trades": 1430,
-      "volumeUsdc": 15462.776149,
-      "feesUsdc": 310.185459,
-      "lpFeesUsdc": 155.092729,
-      "markets": 261,
-      "yes": 561,
+      "trades": 1433,
+      "volumeUsdc": 15498.208149,
+      "feesUsdc": 310.894099,
+      "lpFeesUsdc": 155.447049,
+      "markets": 264,
+      "yes": 564,
       "no": 869,
       "sells": 258,
       "meanGapClosed": 0.0737,
-      "expectedEdgeUsdc": 2876.097513,
+      "expectedEdgeUsdc": 2879.048662,
       "firstAt": 1793628172,
-      "lastAt": 1797376470
+      "lastAt": 1797387210
     }
   },
   "ladders": [
@@ -14553,11 +14553,11 @@
         "depositUsdc": 100
       },
       "amm": {
-        "yes": 0.257,
-        "at": 1797385333,
-        "trades": 0,
-        "spot": 44385.40643936,
-        "sigmaAnnual": 0.6502664044281298
+        "yes": 0.292219,
+        "at": 1797387208,
+        "trades": 1,
+        "spot": 44518.72292627,
+        "sigmaAnnual": 0.64714
       },
       "url": "https://pm-amm-devnet.vercel.app/market/272680118301192"
     },
@@ -14577,11 +14577,11 @@
         "depositUsdc": 100
       },
       "amm": {
-        "yes": 0.488,
-        "at": 1797385334,
-        "trades": 0,
-        "spot": 44385.40643936,
-        "sigmaAnnual": 0.6502664044281298
+        "yes": 0.551149,
+        "at": 1797387210,
+        "trades": 1,
+        "spot": 44518.72292627,
+        "sigmaAnnual": 0.64714
       },
       "url": "https://pm-amm-devnet.vercel.app/market/234172252408849"
     },
@@ -14625,16 +14625,70 @@
         "depositUsdc": 100
       },
       "amm": {
-        "yes": 0.5051,
-        "at": 1797385331,
-        "trades": 0,
-        "spot": 54.91484264,
-        "sigmaAnnual": 0.6210291249570964
+        "yes": 0.546643,
+        "at": 1797387206,
+        "trades": 1,
+        "spot": 55.03191561,
+        "sigmaAnnual": 0.618176
       },
       "url": "https://pm-amm-devnet.vercel.app/market/37921293013602"
     }
   ],
   "trades": [
+    {
+      "at": 1797387210,
+      "market": "6cEhuwnRcZEH5y6wVLeS9Ske83XrsZUgmgXm4U7VRPgS",
+      "name": "BTC>44400@1797400800",
+      "asset": "BTC",
+      "action": "buy",
+      "side": "yes",
+      "amountUsdc": 19.039,
+      "tokensOut": 35.907802,
+      "feeUsdc": 0.38078,
+      "pModel": 0.576147,
+      "ammBefore": 0.488,
+      "ammAfter": 0.551149,
+      "spot": 44518.72292627,
+      "sigmaAnnual": 0.64714,
+      "tx": "2WJULzwxvNB2tKAeJUDc9y8meea9dUMMuuUuuHzWjciegAeuwTV7738mas5oURbhkTf3iQQjbHwvZaVhAzM2JheF",
+      "outcome": null
+    },
+    {
+      "at": 1797387208,
+      "market": "4hjpszZNpBhvzYDdkZbifXcmiuoM6xUVknd39ohk2LKd",
+      "name": "BTC>44800@1797400800",
+      "asset": "BTC",
+      "action": "buy",
+      "side": "yes",
+      "amountUsdc": 3.437,
+      "tokensOut": 12.273994,
+      "feeUsdc": 0.06874,
+      "pModel": 0.317222,
+      "ammBefore": 0.257,
+      "ammAfter": 0.292219,
+      "spot": 44518.72292627,
+      "sigmaAnnual": 0.64714,
+      "tx": "YfnrTW1TAWCakRpjyKsErLeJKNpbC4BrfwfPFe3dP6ZRwxoULMvGTrQbLTwfW1uyRVqJkvyfSfnGqLrXDmGRqK4",
+      "outcome": null
+    },
+    {
+      "at": 1797387206,
+      "market": "4dByMufEgGgJwmSvweBxcSjokK4K8xNRPhETen6TuUoz",
+      "name": "SOL>54.9@1797400800",
+      "asset": "SOL",
+      "action": "buy",
+      "side": "yes",
+      "amountUsdc": 12.956,
+      "tokensOut": 24.143407,
+      "feeUsdc": 0.25912,
+      "pModel": 0.571643,
+      "ammBefore": 0.5051,
+      "ammAfter": 0.546643,
+      "spot": 55.03191561,
+      "sigmaAnnual": 0.618176,
+      "tx": "rsdBMcULTRQjCtWHzBBX9HtapSc7RW8MVZtCCYhW85V6wv4QW2NDvLwi1tsobyJoDDDDxPueba3TzsaG8xG73dH",
+      "outcome": null
+    },
     {
       "at": 1797376470,
       "market": "CB2hFJgCY8sXjoTRWmNjX2raxUPcbVUfVt4wwnxk3NVU",
