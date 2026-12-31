@@ -1,31 +1,31 @@
 {
   "schema": "strikebook.resolution-log/v1",
-  "generatedAt": 1798696917,
+  "generatedAt": 1798700319,
   "cluster": "devnet",
   "program": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "app": "https://pm-amm-devnet.vercel.app",
   "rule": "YES iff the first Pyth PriceUpdateV2 print with publish_time >= expiry is strictly above the strike",
   "stats": {
     "created": 503,
-    "resolved": 495,
-    "yes": 153,
+    "resolved": 497,
+    "yes": 155,
     "no": 342,
-    "ladders": 259,
+    "ladders": 260,
     "assets": {
+      "BTC": {
+        "resolved": 245,
+        "yes": 78
+      },
       "SOL": {
         "resolved": 252,
         "yes": 77
-      },
-      "BTC": {
-        "resolved": 243,
-        "yes": 76
       }
     },
     "oracleSources": {
-      "pyth-onchain": 83,
-      "coinbase-1m-fallback": 412
+      "coinbase-1m-fallback": 414,
+      "pyth-onchain": 83
     },
-    "brier": 0.1989,
+    "brier": 0.1999,
     "brierCoinFlip": 0.25,
     "calibration": [
       {
@@ -42,18 +42,18 @@
           0.2,
           0.4
         ],
-        "n": 235,
-        "meanFair": 0.251,
-        "yesRate": 0.166
+        "n": 236,
+        "meanFair": 0.2509,
+        "yesRate": 0.1695
       },
       {
         "range": [
           0.4,
           0.6
         ],
-        "n": 255,
-        "meanFair": 0.5003,
-        "yesRate": 0.4392
+        "n": 256,
+        "meanFair": 0.5002,
+        "yesRate": 0.4414
       },
       {
         "range": [
@@ -74,24 +74,34 @@
         "yesRate": null
       }
     ],
-    "openMarkets": 6,
+    "openMarkets": 4,
     "expiredUnlogged": 5,
     "traction": {
-      "trades": 2472,
-      "volumeUsdc": 28322.239934,
-      "feesUsdc": 568.634922,
-      "lpFeesUsdc": 284.317461,
-      "markets": 413,
+      "trades": 2474,
+      "volumeUsdc": 28362.239934,
+      "feesUsdc": 569.434922,
+      "lpFeesUsdc": 284.717461,
+      "markets": 415,
       "yes": 1066,
-      "no": 1406,
+      "no": 1408,
       "sells": 634,
       "meanGapClosed": 0.0695,
-      "expectedEdgeUsdc": 5369.15485,
+      "expectedEdgeUsdc": 5373.906009,
       "firstAt": 1793628172,
-      "lastAt": 1798696689
+      "lastAt": 1798700304
     }
   },
   "ladders": [
+    {
+      "asset": "BTC",
+      "endTs": 1798696800,
+      "settlePrice": 51342.8,
+      "settleSource": "coinbase-1m-fallback",
+      "rungs": [
+        "BMCoThoRDjZa3oSNMWFM97FmvJTqyspc1PyZccyHndn6",
+        "4hSXjPNRvyRk2CNNzMtwHrTnXNGgUHEtBEycbahSde8C"
+      ]
+    },
     {
       "asset": "SOL",
       "endTs": 1798696800,
@@ -2661,6 +2671,82 @@
     }
   ],
   "resolutions": [
+    {
+      "market": "BMCoThoRDjZa3oSNMWFM97FmvJTqyspc1PyZccyHndn6",
+      "marketId": 237247022321547,
+      "name": "BTC>51200@1798696800",
+      "asset": "BTC",
+      "strike": 51200,
+      "endTs": 1798696800,
+      "seed": {
+        "fairYes": 0.2240784801271679,
+        "initialPriceBps": 2241,
+        "spot": 50776.5251253,
+        "sigmaAnnual": 0.4566392192800055,
+        "createdAt": 1798678402,
+        "createTx": "2LLft5GywP8gCz3Y18xhZUqWvsXzFo38yrxeDyPqZf7Po4TBm7NwSbbEWUAXH7rJ6vBbcEnGKSL8vQjZh2FGVVDG"
+      },
+      "side": "yes",
+      "oracle": {
+        "price": 51342.8,
+        "conf": null,
+        "publishTime": 1798696860,
+        "source": "coinbase-1m-fallback",
+        "lagSecs": 60
+      },
+      "resolveTx": "3iDE8imCfsvH3vHqWTqkni5mwWUubdNBhU5SDBhW6EHSDiHe82uVG9UZWcEnBnpqDDJvNZDXNat24ifH2ZhmU59o",
+      "resolvedAt": 1798700280,
+      "claims": [
+        {
+          "kind": "claimLpResiduals",
+          "tx": "5ND9t1TvuBpYjUYFUAN8RSjukkK8pWaeQe7bv798iFEZBZmq5cqhUWGooFefsyt1YrAtPUXTqa3RLtm4RpG6MtN"
+        },
+        {
+          "kind": "claimWinnings",
+          "tx": "rqpG89mYz4JYjPZtCEmJWb8XWpQgTUcfnhqhGiG4gtVtJrkE15eHT65QHDhvDa1enRSyUiqHyKYEK2AC4Y6gY8G"
+        }
+      ],
+      "url": "https://pm-amm-devnet.vercel.app/market/237247022321547",
+      "brier": 0.602054
+    },
+    {
+      "market": "4hSXjPNRvyRk2CNNzMtwHrTnXNGgUHEtBEycbahSde8C",
+      "marketId": 108655112093137,
+      "name": "BTC>50800@1798696800",
+      "asset": "BTC",
+      "strike": 50800,
+      "endTs": 1798696800,
+      "seed": {
+        "fairYes": 0.481089343510464,
+        "initialPriceBps": 4811,
+        "spot": 50776.5251253,
+        "sigmaAnnual": 0.4566392192800055,
+        "createdAt": 1798678403,
+        "createTx": "4MntypCaJFVgFDnS25TsFEHiEQuCxnbox4J1xiD8agrkdRWH3p6k6nX1MSY3XUmibpBDkFAuHRhrPhwhR3S1kPTv"
+      },
+      "side": "yes",
+      "oracle": {
+        "price": 51342.8,
+        "conf": null,
+        "publishTime": 1798696860,
+        "source": "coinbase-1m-fallback",
+        "lagSecs": 60
+      },
+      "resolveTx": "44RVHE8Y1chbNmeGiyepJLeK6bW855yYg2m9dbEjB6uAYGh1s2rB6bFdfwyNxjj3NZ1bBteU9EQbXHRcvbfQ6S3Y",
+      "resolvedAt": 1798700279,
+      "claims": [
+        {
+          "kind": "claimLpResiduals",
+          "tx": "HSnKhPjqp97vMHMWmwGikXqp3qQAgtbxsimK5YWMPTCEJSuodDH8CU6jAfszankhm812amJUk65ng1st2pAHGyL"
+        },
+        {
+          "kind": "claimWinnings",
+          "tx": "395mr3dy2XUUqg1XibXtDW8sFy71Lmt57aNkkYkdhmDyTHkdun8CSmWCHNBRTAcaPogoVjVgVtMr8N4vnE3cfQWN"
+        }
+      ],
+      "url": "https://pm-amm-devnet.vercel.app/market/108655112093137",
+      "brier": 0.269268
+    },
     {
       "market": "B7BqgNoXddPiN1Jy9e1S1tXJ2PBTAWKdV4EJRSQBa2bN",
       "marketId": 136177376735294,
@@ -21485,11 +21571,11 @@
         "depositUsdc": 100
       },
       "amm": {
-        "yes": 0.2504,
-        "at": 1798696886,
-        "trades": 0,
-        "spot": 61.29044656,
-        "sigmaAnnual": 0.47531532811349964
+        "yes": 0.184685,
+        "at": 1798700304,
+        "trades": 1,
+        "spot": 61.0524988,
+        "sigmaAnnual": 0.475783
       },
       "url": "https://pm-amm-devnet.vercel.app/market/55648008876466"
     },
@@ -21509,64 +21595,52 @@
         "depositUsdc": 100
       },
       "amm": {
-        "yes": 0.4925,
-        "at": 1798696888,
-        "trades": 0,
-        "spot": 61.29044656,
-        "sigmaAnnual": 0.47531532811349964
+        "yes": 0.428373,
+        "at": 1798700301,
+        "trades": 1,
+        "spot": 61.0524988,
+        "sigmaAnnual": 0.475783
       },
       "url": "https://pm-amm-devnet.vercel.app/market/190027527994060"
-    },
-    {
-      "market": "BMCoThoRDjZa3oSNMWFM97FmvJTqyspc1PyZccyHndn6",
-      "marketId": 237247022321547,
-      "name": "BTC>51200@1798696800",
-      "asset": "BTC",
-      "strike": 51200,
-      "endTs": 1798696800,
-      "seed": {
-        "fairYes": 0.2240784801271679,
-        "spot": 50776.5251253,
-        "sigmaAnnual": 0.4566392192800055,
-        "createdAt": 1798678402,
-        "createTx": "2LLft5GywP8gCz3Y18xhZUqWvsXzFo38yrxeDyPqZf7Po4TBm7NwSbbEWUAXH7rJ6vBbcEnGKSL8vQjZh2FGVVDG",
-        "depositUsdc": 100
-      },
-      "amm": {
-        "yes": 0.320548,
-        "at": 1798696689,
-        "trades": 9,
-        "spot": 51178.42269597,
-        "sigmaAnnual": 0.458481
-      },
-      "url": "https://pm-amm-devnet.vercel.app/market/237247022321547"
-    },
-    {
-      "market": "4hSXjPNRvyRk2CNNzMtwHrTnXNGgUHEtBEycbahSde8C",
-      "marketId": 108655112093137,
-      "name": "BTC>50800@1798696800",
-      "asset": "BTC",
-      "strike": 50800,
-      "endTs": 1798696800,
-      "seed": {
-        "fairYes": 0.481089343510464,
-        "spot": 50776.5251253,
-        "sigmaAnnual": 0.4566392192800055,
-        "createdAt": 1798678403,
-        "createTx": "4MntypCaJFVgFDnS25TsFEHiEQuCxnbox4J1xiD8agrkdRWH3p6k6nX1MSY3XUmibpBDkFAuHRhrPhwhR3S1kPTv",
-        "depositUsdc": 100
-      },
-      "amm": {
-        "yes": 0.702491,
-        "at": 1798689651,
-        "trades": 5,
-        "spot": 51071.499820000005,
-        "sigmaAnnual": 0.464956
-      },
-      "url": "https://pm-amm-devnet.vercel.app/market/108655112093137"
     }
   ],
   "trades": [
+    {
+      "at": 1798700304,
+      "market": "EpySQum5frpw2rUXzqRmYu956raF9BggaH5pF4g5Vgnp",
+      "name": "SOL>61.8@1798718400",
+      "asset": "SOL",
+      "action": "buy",
+      "side": "no",
+      "amountUsdc": 20,
+      "tokensOut": 25.018536,
+      "feeUsdc": 0.4,
+      "pModel": 0.141556,
+      "ammBefore": 0.2504,
+      "ammAfter": 0.184685,
+      "spot": 61.0524988,
+      "sigmaAnnual": 0.475783,
+      "tx": "jQoKfvjhHHX2Tz3XMtMBQUkUuGphTqqYNY1ZEBZTGMnWBLuMwFyCBWfUiJjppAc1g9QyaPTqKUUQqBRGSzuMmAC",
+      "outcome": null
+    },
+    {
+      "at": 1798700301,
+      "market": "9uWKLxS6DpksaTXeCgyrRNcvh1fH4CqFe7J2caRRS4GL",
+      "name": "SOL>61.3@1798718400",
+      "asset": "SOL",
+      "action": "buy",
+      "side": "no",
+      "amountUsdc": 20,
+      "tokensOut": 36.319882,
+      "feeUsdc": 0.4,
+      "pModel": 0.35919,
+      "ammBefore": 0.4925,
+      "ammAfter": 0.428373,
+      "spot": 61.0524988,
+      "sigmaAnnual": 0.475783,
+      "tx": "23WJ4VrRHB2eu8FNfgmVqXfXMgrVam71W5ULJ2Jo7nnXFTLD2itMFAr6GhUCh9zvwQFrpkxXRn6aEpNmSPgon4i5",
+      "outcome": null
+    },
     {
       "at": 1798696689,
       "market": "BMCoThoRDjZa3oSNMWFM97FmvJTqyspc1PyZccyHndn6",
@@ -21583,7 +21657,7 @@
       "spot": 51178.42269597,
       "sigmaAnnual": 0.458481,
       "tx": "3CWpZFBGd6gD99AVphvUEvGWUSTPqGY4YGx7XRZMTiKtdPcSCeDx48ruy2Fk1YLEMkxezqYANTZ77v4j16886Nn5",
-      "outcome": null
+      "outcome": "yes"
     },
     {
       "at": 1798696687,
@@ -21601,7 +21675,7 @@
       "spot": 51178.42269597,
       "sigmaAnnual": 0.458481,
       "tx": "347RNp4S6cQsaFrMELtuEJmSuCwAPJCnmsL1ePNeQEavwHBEvEkKMhpDwao31n2GGybKeWRCLxSNXtdfkFv4h6bC",
-      "outcome": null
+      "outcome": "yes"
     },
     {
       "at": 1798696685,
@@ -21655,7 +21729,7 @@
       "spot": 51164.58522296,
       "sigmaAnnual": 0.458374,
       "tx": "21L7ZkU7TtoPp9gxGkP9aT6KMD6CVG2FxQL1iYooiEXAFB2dJfbUhc46JVjZkShww3NRyNX92mUNmoYzndqYgCge",
-      "outcome": null
+      "outcome": "yes"
     },
     {
       "at": 1798692632,
@@ -21673,7 +21747,7 @@
       "spot": 51164.58522296,
       "sigmaAnnual": 0.458374,
       "tx": "4vSfJEv6hwXzgXNAy2PndokU3LZDUxDPvWhhcW4iVWHE1CyCiDfTFtC8ZQzv7UT9BQH2TA5VAGY1dZy8qgHd2e5",
-      "outcome": null
+      "outcome": "yes"
     },
     {
       "at": 1798692630,
@@ -21763,7 +21837,7 @@
       "spot": 51071.499820000005,
       "sigmaAnnual": 0.464956,
       "tx": "2mGyde94TJWSKQFvSKV1NV7ifXyk2jKEENeWCsb2vxb42dFjgJo3Y111htcfU39VyvFpm7uYVLhwCKgTB6PBD1oa",
-      "outcome": null
+      "outcome": "yes"
     },
     {
       "at": 1798689315,
@@ -21781,7 +21855,7 @@
       "spot": 51071.499820000005,
       "sigmaAnnual": 0.464981,
       "tx": "2oQHJf4kLAsBhZmBAzdFBxEyVgUWNbSZTgcZrG3sVYhYv2rFY19eiD8qoaezLmiT4y3NPd1dBGpfzZUTpjcLwrMW",
-      "outcome": null
+      "outcome": "yes"
     },
     {
       "at": 1798689314,
@@ -21799,7 +21873,7 @@
       "spot": 51071.499820000005,
       "sigmaAnnual": 0.464981,
       "tx": "JaHLWuZLhL4JuddNqn4UK3VhbHdEGzHDoR4ntdEV5GvFQF98oMMf8g5GHbxYDecXGbD6BDtFQXvsEz8dnidRFUN",
-      "outcome": null
+      "outcome": "yes"
     },
     {
       "at": 1798689312,
@@ -21871,7 +21945,7 @@
       "spot": 51071.499820000005,
       "sigmaAnnual": 0.464981,
       "tx": "ynex7iJdhbgaRgFXpWHstqj1w5d87idBm8i7eG35JwQpJUWsTyyeZ2ZtxmimA3vD1QWUA4yKM1rTp2LvrdWYaLs",
-      "outcome": null
+      "outcome": "yes"
     },
     {
       "at": 1798685430,
@@ -21961,7 +22035,7 @@
       "spot": 50906.55556592,
       "sigmaAnnual": 0.46468,
       "tx": "2NgY8YsfmR7GyDtX9Cbx6Y9MHQLKSUKMhNqLtLfrx1X9KekW5K4eRWomp7qXbKZXNKLmbXqb2XvkEAjoApWgpHtN",
-      "outcome": null
+      "outcome": "yes"
     },
     {
       "at": 1798682469,
@@ -21979,7 +22053,7 @@
       "spot": 50813.19815138,
       "sigmaAnnual": 0.464404,
       "tx": "eQ29RicEGNrNY6ESDN2V56LJ3MuQyuVxhfx3HfafSy9v2DRkiSc9kWZeNzEkHm8pA7s3w2gqBU8tFb6AauxAyh7",
-      "outcome": null
+      "outcome": "yes"
     },
     {
       "at": 1798682466,
@@ -21997,7 +22071,7 @@
       "spot": 50813.19815138,
       "sigmaAnnual": 0.464404,
       "tx": "4LLZ8Yjq4KB2rCzMVaDsBva8aU882EKSXY4ScFfgappnDQzGe2k1LA1U6fPtZKR1gHeAKR7PLWLg5w1cZ1rg5TWe",
-      "outcome": null
+      "outcome": "yes"
     },
     {
       "at": 1798682465,
@@ -22087,7 +22161,7 @@
       "spot": 50813.19815138,
       "sigmaAnnual": 0.464404,
       "tx": "eDocH29FWpcS41UZsr6MvzSrKckos8S7GCyrLMPjCXiKwG1VBirqBT8ixV3BPaQffZUuypAS4wRvvmC18pb3Dtx",
-      "outcome": null
+      "outcome": "yes"
     },
     {
       "at": 1798678920,
@@ -22105,7 +22179,7 @@
       "spot": 51405.54045872,
       "sigmaAnnual": 0.465651,
       "tx": "3buucmNv2wMaQmzfHzadTHL53tN6ayCDXbMrJorhFX8gJMKp9AsmNPww9p7dcezirJx9VZcBJekVokcwDNNBXHvP",
-      "outcome": null
+      "outcome": "yes"
     },
     {
       "at": 1798678917,
@@ -22159,7 +22233,7 @@
       "spot": 51405.54045872,
       "sigmaAnnual": 0.465651,
       "tx": "43E9vpQioQH7YBVfZnFRj4kfXDm6nCWFoT3k34iNMz81gFrJrb68D9Zio2nhDMj1vut18C9wT7aupVxfuwfmKB4e",
-      "outcome": null
+      "outcome": "yes"
     },
     {
       "at": 1798671514,
